@@ -1,5 +1,5 @@
 """Свежие б/у объявления Дананга с открытых страниц категорий Chợ Tốt -> chotot.json.
-Только первая страница каждой категории (остальное закрыто в robots.txt), без имён, телефонов и фото: ссылка ведёт на Chợ Tốt."""
+Только первая страница каждой категории (остальное закрыто в robots.txt), без имён и телефонов. Фото не копируются: показываются с сервера Chợ Tốt, ссылка ведёт туда же."""
 import datetime as dt, json, re, sys, time, urllib.error, urllib.request
 import urllib.robotparser
 
@@ -88,6 +88,7 @@ def main():
                 name2 = next((r for rx, r in RU if re.search(rx, t.lower())), name2)
             got[lid] = dict(id=f"c{lid}", k="tech" if re.search(GAME, t.lower()) else k, t=t[:1].upper() + t[1:90], n=name2 + (f", {area}" if area else ""),
                             p=p, v=price if price >= 10000 else 0 if p else None, d=d.date().isoformat(), ts=int(ms / 1000),
+                            f=[i for i in dict.fromkeys(z.get("image") or "" for z in a.get("image_thumbnails") or []) if i.startswith("https://cdn.chotot.com/")][:10] or [i for i in [a.get("image")] if i],
                             u=f"{h}/{lid}.htm", seen=NOW.date().isoformat()); n += 1
         print(k, name, len(ads), "взято", n)
     if not ok:
@@ -97,7 +98,7 @@ def main():
         got.setdefault(int(x["id"][1:]), x) if x["seen"] >= lim else None
     items = sorted(got.values(), key=lambda x: -x["ts"])
     json.dump({"updated": NOW.isoformat()[:16], "items": items}, open(OUT, "w"), ensure_ascii=False, indent=0)
-    print("всего", len(items)); [print(x["k"], x["n"], "|", x["t"], "|", x["p"], "|", x["d"], x["u"]) for x in items[::4]]
+    print("всего", len(items), "с фото", sum(bool(x.get("f")) for x in items)); [print(x["k"], x["n"], "|", x["t"], "|", x["p"], "|", x["d"], x["u"]) for x in items[::4]]
 
 
 if __name__ == "__main__":

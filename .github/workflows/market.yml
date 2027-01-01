@@ -15,14 +15,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # данные живут в отдельной ветке data одним коммитом, чтобы репозиторий не рос
+      - run: |
+          for f in market.json chotot.json; do
+            git fetch -q origin data && git show FETCH_HEAD:$f > $f.new && mv $f.new $f || rm -f $f.new
+          done
       - run: python3 tools/chotot.py
         continue-on-error: true
       - run: python3 tools/market.py
         continue-on-error: true
-        env:
-          SHOW: ${{ github.event_name == 'push' && '' || '' }}
       - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add market.json chotot.json
-          git diff --cached --quiet || { git commit -m "Объявления обновлены"; git pull --rebase; git push; }
+          mkdir /tmp/data && cp market.json chotot.json /tmp/data && cd /tmp/data
+          git init -q -b data && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Объявления обновлены"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
+        env:
+          GITHUB_TOKEN: ${{ github.token }}

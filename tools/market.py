@@ -9,7 +9,7 @@ OLD = NOW - dt.timedelta(days=DAYS)
 
 
 def get(i):
-    """(дата, текст), None если сообщения нет, False если страница не загрузилась"""
+    """(дата, текст, фото), None если сообщения нет, False если страница не загрузилась"""
     req = urllib.request.Request(f"https://t.me/{GROUP}/{i}?embed=1&mode=tme", headers={"User-Agent": "Mozilla/5.0"})
     for n in range(4):
         try:
@@ -25,7 +25,12 @@ def get(i):
         return None
     t = re.search(r'<div class="tgme_widget_message_text js-message_text"[^>]*>(.*?)</div>', s, re.S)
     t = re.sub(r"<br\s*/?>", "\n", t.group(1)) if t else ""
-    return dt.datetime.fromisoformat(d.group(1)), html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+    ph = []
+    for tag in re.findall(r"<[^>]*tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*>", s):
+        m = re.search(r"background-image:\s*url\(['\"]?(https://[^'\")]+)", html.unescape(tag))
+        if m and m.group(1) not in ph:
+            ph.append(m.group(1))
+    return dt.datetime.fromisoformat(d.group(1)), html.unescape(re.sub(r"<[^>]+>", "", t)).strip(), ph[:10]
 
 
 def many(ids):
@@ -117,7 +122,7 @@ def clean(t):
     return [x for x in lines if re.search(r"\w{2}", x)]
 
 
-def item(i, d, t):
+def item(i, d, t, ph=()):
     low = t.lower()
     if len(t) < 12 or re.search(HARD, low) or re.search(SOLD, low) or re.search(ASK, low):
         return None
@@ -143,7 +148,7 @@ def item(i, d, t):
     hit = find(title) or find(" ".join(ls)[:400])
     if not hit and re.search(r"размер|\b(?:xs|xl|[sml]-[sml])\b", low):
         hit = [(0, "wear")]
-    return dict(id=i, k=min(hit)[1] if hit else "misc", t=cut(title, 80), n=cut(rest, 170), p=p, v=v, d=(d + dt.timedelta(hours=7)).date().isoformat())
+    return dict(id=i, k=min(hit)[1] if hit else "misc", t=cut(title, 80), n=cut(rest, 170), p=p, v=v, f=list(ph), d=(d + dt.timedelta(hours=7)).date().isoformat())
 
 
 def main():
@@ -190,6 +195,11 @@ def main():
         sys.exit("::error::Объявлений не нашлось, файл не меняю.")
     json.dump({"updated": (NOW + dt.timedelta(hours=7)).isoformat()[:16], "ver": VER, "last": max(real + [last]), "items": items},
               open(OUT, "w"), ensure_ascii=False, indent=0)
+    hosts = {}
+    for x in items:
+        for u in x.get("f", []):
+            hosts[u.split("/")[2]] = hosts.get(u.split("/")[2], 0) + 1
+    print("с фото", sum(bool(x.get("f")) for x in items), hosts, next((x["f"][0] for x in items if x.get("f")), ""))
     print("последнее", max(real + [last]), "проверено", len(got), "ошибок", bad, "объявлений", len(items))
     if os.environ.get("SHOW"):
         print("НЕ ВОШЛИ:"); print("\n".join(no[:150]))
