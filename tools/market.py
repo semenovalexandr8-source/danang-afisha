@@ -2,7 +2,7 @@
 Контакты и имена продавцов не сохраняются: в приложении стоит ссылка на исходное сообщение."""
 import concurrent.futures as cf, datetime as dt, html, json, os, re, sys, time, urllib.error, urllib.request
 
-GROUP, OUT, DAYS, START, MAX = "danang_barakholka", "market.json", 14, 50000, 4000
+GROUP, OUT, DAYS, START, MAX = "danang_barakholka", "market.json", 14, 137000, 9000
 NOW = dt.datetime.now(dt.timezone.utc)
 OLD = NOW - dt.timedelta(days=DAYS)
 
@@ -33,18 +33,19 @@ def many(ids):
 
 
 def alive(i):
-    return any(many(list(range(i, i + 24))).values())
+    """в группе много удалённых сообщений, поэтому смотрим несколько участков подряд"""
+    return any(any(many(list(range(i + o, i + o + 24))).values()) for o in (0, 120, 400, 900, 1800))
 
 
 def last_id(lo):
-    step = 2000
-    while alive(lo + step):
-        lo += step
-    hi = lo + step
-    while hi - lo > 24:
-        mid = (lo + hi) // 2
-        lo, hi = (mid, hi) if alive(mid) else (lo, mid)
-    return lo + 24
+    while alive(lo + 1500):
+        lo += 1500
+    hi = lo + 1500 + 1824                     # дальше сообщений нет
+    while hi > lo:                            # идём назад до первого живого
+        if any(many(list(range(hi - 47, hi + 1))).values()):
+            return hi
+        hi -= 48
+    return lo
 
 
 KINDS = [
@@ -78,7 +79,12 @@ def price(t):
             elif u[:2] == "ты" or u in ("k", "к"):
                 x *= 1e3
         if 10000 <= x <= 3e9:
-            found.append((x, (f"{x/1e6:g} млн ₫".replace(".", ",") if x >= 1e6 else f"{x/1e3:g} тыс. ₫".replace(".", ","))))
+            found.append((x, f"{x/1e6:g}".replace(".", ",") + " млн ₫" if x >= 1e6 else f"{x/1e3:g}".replace(".", ",") + " тыс. ₫"))
+    if not found:                             # «1.500.000» без названия валюты
+        for m in re.finditer(r"(?<![\d.,+])\d{1,3}(?:[ .,]000|[ .,]\d{3}[ .,]000)(?![\d])", t):
+            x = float(re.sub(r"\D", "", m.group(0)))
+            if 10000 <= x <= 3e9:
+                found.append((x, f"{x/1e6:g}".replace(".", ",") + " млн ₫" if x >= 1e6 else f"{x/1e3:g}".replace(".", ",") + " тыс. ₫"))
     if not found:
         return ""
     lo = min(found)
