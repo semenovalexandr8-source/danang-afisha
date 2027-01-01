@@ -1,0 +1,26 @@
+name: Объявления участников
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 * * * *"   # каждые полчаса
+  push:
+    branches: [main]
+    paths: [tools/ours.py, .github/workflows/ours.yml]
+permissions:
+  contents: write
+concurrency: ours
+jobs:
+  ours:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: git fetch -q origin ours && git show FETCH_HEAD:ours.json > o.new && mv o.new ours.json || rm -f o.new
+      - run: python3 tools/ours.py
+      - run: |
+          mkdir /tmp/o && cp ours.json /tmp/o && cd /tmp/o
+          git init -q -b ours && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Объявления участников"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" ours
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
