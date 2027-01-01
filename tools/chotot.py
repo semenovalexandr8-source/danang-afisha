@@ -10,7 +10,7 @@ PAGES = [
     (X + "xe-may-da-nang", "bike", "Мотобайк"), (X + "phu-tung-xe-da-nang", "bike", "Запчасти"),
     (X + "xe-dap-da-nang", "sport", "Велосипед"), (W + "dien-thoai-da-nang", "tech", "Телефон"),
     (W + "laptop-da-nang", "tech", "Ноутбук"), (W + "do-dien-tu-da-nang", "tech", "Электроника"),
-    (W + "tu-lanh-may-lanh-may-giat-da-nang", "home", "Холодильники, стиралки, кондиционеры"),
+    (W + "tu-lanh-may-lanh-may-giat-da-nang", "home", "Бытовая техника"),
     (W + "do-gia-dung-noi-that-cay-canh-da-nang", "home", "Мебель и дом"),
     (W + "noi-that-do-gia-dung-khac-da-nang", "home", "Для дома"), (W + "do-dung-me-va-be-da-nang", "kids", "Детское"),
     (W + "thoi-trang-do-dung-ca-nhan-da-nang", "wear", "Одежда и личные вещи"),
@@ -18,6 +18,16 @@ PAGES = [
 ]
 NAMES = {5010: "Телефон", 5020: "Телевизор или звук", 5030: "Ноутбук", 5040: "Планшет", 5050: "Фото и видео", 5060: "Аксессуары",
          5070: "Компьютер", 5080: "Комплектующие", 5090: "Часы или браслет", 2020: "Мотобайк", 2030: "Запчасти", 2060: "Велосипед"}
+RU = [(r"\bcân\b", "Весы"), (r"máy sấy tóc", "Фен"), (r"ghế tập", "Тренажёр"), (r"địu", "Слинг или переноска"), (r"gậy golf", "Клюшки для гольфа"), (r"xe đạp điện", "Электровелосипед"), (r"xe điện|xe máy điện", "Электробайк"), (r"mũ bảo hiểm|nón bảo hiểm|nón fullface", "Шлем"), (r"vợt pickleball", "Ракетка для пиклбола"),
+      (r"vợt cầu lông", "Ракетка для бадминтона"), (r"vợt tennis", "Теннисная ракетка"), (r"xbox|playstation|\bps ?[345]\b|nintendo|máy chơi game", "Игровая приставка"),
+      (r"tủ lạnh|tủ mát", "Холодильник"), (r"tủ đông", "Морозильник"), (r"máy giặt", "Стиральная машина"), (r"máy sấy", "Сушильная машина"), (r"máy lạnh|điều hòa", "Кондиционер"), (r"máy hút sữa", "Молокоотсос"),
+      (r"máy hút bụi", "Пылесос"), (r"máy lọc nước", "Фильтр для воды"), (r"lọc không khí", "Очиститель воздуха"), (r"hút ẩm", "Осушитель воздуха"), (r"máy phát điện", "Генератор"), (r"ấm siêu tốc", "Чайник"),
+      (r"nồi chiên", "Аэрогриль"), (r"nồi cơm", "Рисоварка"), (r"lò vi sóng", "Микроволновка"), (r"máy pha cà phê", "Кофемашина"), (r"bếp", "Плита"), (r"quạt", "Вентилятор"), (r"tivi|\btv\b", "Телевизор"),
+      (r"tai nghe", "Наушники"), (r"\bloa\b", "Колонка"), (r"màn hình", "Монитор"), (r"máy ảnh|canon|nikon|fujifilm", "Фотоаппарат"), (r"ipad|máy tính bảng|galaxy tab", "Планшет"), (r"đồng hồ|watch", "Часы"), (r"macbook|laptop", "Ноутбук"),
+      (r"xe đẩy", "Детская коляска"), (r"cũi|nôi", "Детская кроватка"), (r"ghế ăn", "Детский стульчик"), (r"ghế ô tô", "Автокресло"), (r"sofa", "Диван"), (r"giường", "Кровать"), (r"nệm", "Матрас"), (r"\btủ\b", "Шкаф"), (r"bàn ghế", "Стол и стулья"), (r"\bghế", "Стул или кресло"),
+      (r"\bbàn\b", "Стол"), (r"\bkệ\b", "Полка"), (r"\bgương", "Зеркало"), (r"\bđèn", "Лампа"), (r"đàn|guitar|piano|organ", "Музыкальный инструмент"), (r"giày", "Обувь"), (r"dép", "Шлёпанцы"), (r"túi|balo", "Сумка или рюкзак"), (r"váy|đầm", "Платье"), (r"\báo\b", "Одежда"),
+      (r"xe đạp", "Велосипед"), (r"vali", "Чемодан"), (r"tạ\b|máy chạy bộ|máy tập", "Тренажёр"), (r"lều", "Палатка"), (r"sách|truyện", "Книги")]
+GAME = r"xbox|playstation|\bps ?[345]\b|nintendo|máy chơi game"
 TZ = dt.timezone(dt.timedelta(hours=7))
 NOW = dt.datetime.now(TZ)
 
@@ -73,7 +83,10 @@ def main():
                 continue
             p = ("даром" if a.get("giveaway") else "") if price < 10000 else (f"{price/1e6:.4g} млн ₫" if price >= 1e6 else f"{price/1e3:.4g} тыс. ₫").replace(".", ",", 1).replace(" тыс, ", " тыс. ")
             area = re.sub(r"^(Quận|Q\.|Huyện|Thành phố)\s*", "", a.get("area_name") or "")
-            got[lid] = dict(id=f"c{lid}", k=k, t=t[:1].upper() + t[1:90], n=NAMES.get(a.get("category"), name) + (f", {area}" if area else ""),
+            name2 = NAMES.get(a.get("category"), name)
+            if name2 not in ("Мотобайк", "Телефон", "Ноутбук", "Запчасти") or re.search(r"(?i)xe (máy )?điện", t) and name2 == "Мотобайк":
+                name2 = next((r for rx, r in RU if re.search(rx, t.lower())), name2)
+            got[lid] = dict(id=f"c{lid}", k="tech" if re.search(GAME, t.lower()) else k, t=t[:1].upper() + t[1:90], n=name2 + (f", {area}" if area else ""),
                             p=p, v=price if price >= 10000 else 0 if p else None, d=d.date().isoformat(), ts=int(ms / 1000),
                             u=f"{h}/{lid}.htm", seen=NOW.date().isoformat()); n += 1
         print(k, name, len(ads), "взято", n)
