@@ -50,8 +50,8 @@ h4{margin:0;font-size:18px;line-height:1.3;font-weight:600}article p{margin:3px 
 <footer><div class="in"><p id="upd"></p><p>Расписания меняются: перед выходом откройте «Сайт» и проверьте у организатора. Время указано местное, Дананг.</p><p>Цены и часы мест взяты из путеводителей и с сайтов компаний, это не реклама и не наша рекомендация. Уточняйте перед поездкой.</p><p>Источники афиши: Danang Fantasticity (туристический портал города), Life of Da Nang, Danang Picks, The Roof, «Свои везде», «Афиша Своих в Дананге», «Мафия в Дананге», сайты организаторов.</p></div></footer>
 <div id="say" role="status" hidden></div><div id="man" hidden><textarea id="mt" readonly aria-label="Текст приглашения"></textarea><div class="act"><button id="mc">Закрыть</button></div></div>
 <script>{
-// Имя бота без @ и короткое имя приложения из BotFather. Пока пусто, приглашения уходят без ссылки на афишу.
-const BOT='',APP='afisha';
+// Имя бота без @ и короткое имя приложения из BotFather.
+const BOT='vyhodi_danang_bot',APP='afisha';
 const W=window.Telegram&&window.Telegram.WebApp,tg=W&&W.initData?W:null,has=v=>{try{return tg&&tg.isVersionAtLeast(v)}catch{return false}};
 if(tg){tg.ready();tg.expand();const th=()=>document.documentElement.dataset.theme=tg.colorScheme=='dark'?'dark':'light';th();tg.onEvent('themeChanged',th);if(has('6.1')){tg.setHeaderColor('#ffc81f');tg.setBackgroundColor(tg.colorScheme=='dark'?'#0c2226':'#ffffff')}if(has('7.7'))tg.disableVerticalSwipes()}
 const appLink=p=>BOT?`https://t.me/${BOT}/${APP}${p?'?startapp='+p:''}`:'';
