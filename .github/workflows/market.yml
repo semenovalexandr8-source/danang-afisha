@@ -5,7 +5,7 @@ on:
     - cron: "23 0,10 * * *"   # 7:23 и 17:23 в Дананге
   push:
     branches: [main]
-    paths: [tools/market.py, tools/chotot.py]
+    paths: [tools/market.py, tools/chotot.py, tools/vi_ru.py, ru.json]
 permissions:
   contents: write
 concurrency: market
@@ -25,7 +25,7 @@ jobs:
       - run: python3 tools/market.py
         continue-on-error: true
       - run: |
-          mkdir /tmp/data && cp market.json chotot.json /tmp/data && cd /tmp/data
+          mkdir /tmp/data && cp market.json chotot.json chotot_vi.json /tmp/data && cd /tmp/data
           git init -q -b data && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Объявления обновлены"
           git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
