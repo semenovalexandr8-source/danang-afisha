@@ -1,0 +1,25 @@
+name: Объявления о продаже
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 0,10 * * *"   # 7:23 и 17:23 в Дананге
+  push:
+    branches: [main]
+    paths: [tools/market.py]
+permissions:
+  contents: write
+concurrency: market
+jobs:
+  market:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/market.py
+        env:
+          SHOW: ${{ github.event_name == 'push' && '1' || '' }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add market.json
+          git diff --cached --quiet || { git commit -m "Объявления обновлены"; git pull --rebase; git push; }
