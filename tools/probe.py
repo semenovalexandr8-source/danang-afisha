@@ -1,12 +1,25 @@
-import json,os,urllib.request,urllib.error
-T=["Xe máy điện Yadea trắng 4000km","MÁY GIẶT TOSHIBA 10KG HỎNG","Honda SH 125i 2024 màu trắng đã sử dụng","Cửa xếp nhôm kính trắng xanh 3,2mx2,6m","RẤT ÍT DÙNG- còn mới - Địu trẻ em Aixinlu cotton và lưới xanh mint"]
-h={"Authorization":"Bearer "+os.environ["GITHUB_TOKEN"],"Content-Type":"application/json","Accept":"application/vnd.github+json"}
-try:
-    l=json.load(urllib.request.urlopen(urllib.request.Request("https://models.github.ai/catalog/models",headers=h),timeout=30));print([(m["id"],m.get("rate_limit_tier")) for m in l][:60])
-except Exception as e:print("catalog",e,getattr(e,"read",lambda:b"")()[:300])
-for m in ["openai/gpt-4.1-mini","openai/gpt-4o-mini","openai/gpt-4.1"]:
-    b={"model":m,"messages":[{"role":"user","content":"Переведи названия объявлений с вьетнамского на русский, верни JSON {\"r\":[...]}: "+json.dumps(T,ensure_ascii=False)}]}
-    try:
-        r=urllib.request.urlopen(urllib.request.Request("https://models.github.ai/inference/chat/completions",json.dumps(b).encode(),h),timeout=60);print(m,json.load(r)["choices"][0]["message"]["content"],{k:v for k,v in r.headers.items() if "limit" in k.lower()})
-    except urllib.error.HTTPError as e:print(m,e.code,e.read()[:300])
-    except Exception as e:print(m,e)
+import json,time,urllib.request
+import chotot as c
+ads=[]
+for u in (c.PAGES[0][0],c.PAGES[6][0],c.PAGES[7][0],c.PAGES[9][0],c.PAGES[1][0]):
+    ads+=[(a["subject"],(a.get("body") or "")[:500]) for a in (c.page(u) or [])[:4]]
+P="""Ты переводишь объявления о продаже подержанных вещей с вьетнамского на русский для русскоязычных жителей Дананга.
+Марки, модели, числа и размеры не меняй. Цвета, предметы и состояние переводи. Не добавляй ничего от себя.
+t: короткое естественное название товара на русском, начни с того, что это за вещь, до 70 знаков.
+n: главное из описания на русском одной или двумя короткими фразами, до 150 знаков, без телефонов, адресов, имён, цены и призывов. Если описание пустое, оставь пустую строку.
+Словарь: tủ mát = холодильная витрина, máy lạnh = кондиционер, xe đẩy = коляска, địu = слинг, hỏng/xác = неисправен, на запчасти, cửa ngang = фронтальная загрузка, cửa trên = вертикальная загрузка, chính chủ = продаёт владелец, biển số = номер.
+
+Название: %s
+Описание: %s"""
+S={"type":"object","properties":{"t":{"type":"string"},"n":{"type":"string"}},"required":["t","n"]}
+import sys
+for m in sys.argv[1:]:
+    t0=time.time()
+    for a in ads:
+        b={"model":m,"prompt":P%a,"format":S,"stream":False,"think":False,"options":{"temperature":0,"num_predict":220}}
+        if m.startswith("gemma"):b.pop("think")
+        try:
+            o=json.load(urllib.request.urlopen(urllib.request.Request("http://localhost:11434/api/generate",json.dumps(b).encode(),{"Content-Type":"application/json"}),timeout=300))["response"]
+        except Exception as e:o=repr(e)
+        print("##",m,"|",a[0],"=>",o.replace("\n"," "))
+    print("## время",m,round(time.time()-t0),"с на",len(ads))
