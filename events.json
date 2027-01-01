@@ -1,0 +1,1321 @@
+{
+"updated": "2027-01-01",
+"events": [
+{
+"id": "001-sport",
+"t": "Йога на рассвете в честь Нового года",
+"c": "sport",
+"w": "Пешеходная улица Бать Данг",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"d": [
+"2027-01-01"
+],
+"s": "06:00",
+"x": null
+},
+{
+"id": "002-sport",
+"t": "Новогодняя тренировка",
+"c": "sport",
+"w": "Engine Room, 05-07 Dương Khuê",
+"u": "https://lifeofdanang.com/danang/engine-room-new-years-day-workout-2027-01-01",
+"d": [
+"2027-01-01"
+],
+"s": "10:00",
+"x": null
+},
+{
+"id": "003-sport",
+"t": "Бесплатная йога для всех",
+"c": "sport",
+"w": "Da Nang Wellness, 93 Lê Hữu Khánh",
+"u": "https://lifeofdanang.com/danang/danang-wellness-free-community-yoga-2027-01-01",
+"d": [
+"2027-01-01"
+],
+"s": "15:00",
+"x": null,
+"p": "Бесплатно",
+"n": "Нужно записаться заранее"
+},
+{
+"id": "004-food",
+"t": "Бранч 1 января в Nami",
+"c": "food",
+"w": "Mikazuki, Xuân Thiều",
+"u": "https://lifeofdanang.com/danang/mikazuki-new-year-day-brunch-2027-01-01",
+"d": [
+"2027-01-01"
+],
+"s": "11:30",
+"x": "14:30",
+"p": "680 000 ₫"
+},
+{
+"id": "005-food",
+"t": "Праздничный бранч в Citron",
+"c": "food",
+"w": "InterContinental Danang Sun Peninsula",
+"u": "https://lifeofdanang.com/danang/citron-new-years-day-brunch-2027-01-01",
+"d": [
+"2027-01-01"
+],
+"s": "12:30",
+"x": "15:30",
+"p": "2 599 000 ₫"
+},
+{
+"id": "006-social",
+"t": "Киноклуб: «Когда Гарри встретил Салли»",
+"c": "social",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-01"
+],
+"s": "18:30",
+"x": null,
+"p": "Бесплатно",
+"n": "Просят заказать напиток"
+},
+{
+"id": "007-music",
+"t": "Da Nang Concert 2027: симфония, опера и танцы",
+"c": "music",
+"w": "Музей Дананга, 42 Bạch Đằng",
+"u": "https://lifeofdanang.com/danang/city-da-nang-concert-on-new-year-s-day-2027-01-01",
+"d": [
+"2027-01-01"
+],
+"s": "19:30",
+"x": null,
+"n": "В одном из анонсов указано 20:00. Билеты раздают через турагентства",
+"big": 1
+},
+{
+"id": "008-city",
+"t": "«Окно в кино»: показы под открытым небом",
+"c": "city",
+"w": "Бать Данг и парк APEC",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"d": [
+"2027-01-01"
+],
+"s": "19:00",
+"x": "21:30"
+},
+{
+"id": "009-music",
+"t": "Новогодний джаз",
+"c": "music",
+"w": "Speakeasy Moon Bar, Хойан",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-01"
+],
+"s": "20:00",
+"x": "22:00",
+"h": 1
+},
+{
+"id": "010-music",
+"t": "Блюз и рок-н-ролл",
+"c": "music",
+"w": "Idle, 88 Lê Hữu Trác",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-01"
+],
+"s": "20:00",
+"x": null
+},
+{
+"id": "011-music",
+"t": "PRESSURE: ночь басовой музыки",
+"c": "music",
+"w": "OTA Clubhouse, Хойан",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-01"
+],
+"s": "21:00",
+"x": "04:00",
+"p": "200 000–300 000 ₫",
+"h": 1
+},
+{
+"id": "012-music",
+"t": "Новогодние концерты на набережной",
+"c": "music",
+"w": "Главная сцена, улица Бать Данг",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"f": "2027-01-01",
+"to": "2027-01-03",
+"s": "19:00",
+"x": "22:00",
+"big": 1
+},
+{
+"id": "013-city",
+"t": "Новогодний фестиваль: еда, культура, желания",
+"c": "city",
+"w": "Улица Бать Данг и набережная",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"f": "2026-12-30",
+"to": "2027-01-03",
+"s": "17:00",
+"x": "22:30",
+"big": 1
+},
+{
+"id": "014-city",
+"t": "Праздник книги в городской библиотеке",
+"c": "city",
+"w": "Библиотека Дананга, 46 Bạch Đằng",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"f": "2026-12-28",
+"to": "2027-01-04",
+"s": null,
+"x": null
+},
+{
+"id": "015-city",
+"t": "Новогодние фотозоны у моста Дракона",
+"c": "city",
+"w": "Северная сторона моста Дракона",
+"u": "https://danangfantasticity.com/en/discovery/new-year-2027-in-da-nang-celebrate-a-vibrant-festive-season",
+"f": "2026-12-10",
+"to": "2027-01-05",
+"s": null,
+"x": null
+},
+{
+"id": "016-sport",
+"t": "Новогодняя йога",
+"c": "sport",
+"w": "Mandir Danang, 61 Tiểu La",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "09:30",
+"x": "11:00",
+"p": "250 000 ₫"
+},
+{
+"id": "017-social",
+"t": "Коллаж-мастерская: календарь на 2027 год",
+"c": "social",
+"w": "Space Garden, 67 Phan Thúc Duyện",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "11:00",
+"x": "13:00",
+"p": "100 000 ₫"
+},
+{
+"id": "018-sport",
+"t": "LIMINAL: дневник и дыхательные практики",
+"c": "sport",
+"w": "Element Studio",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "15:00",
+"x": "17:30",
+"p": "300 000–400 000 ₫"
+},
+{
+"id": "019-social",
+"t": "Открытие Đà Nẵng Cinema: «Мозаика историй»",
+"c": "social",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "17:00",
+"x": "19:00",
+"p": "Бесплатно"
+},
+{
+"id": "020-social",
+"t": "Стендап на украинском языке",
+"c": "social",
+"w": "Idle, 88 Lê Hữu Trác",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "18:00",
+"x": null,
+"p": "Вход свободный"
+},
+{
+"id": "021-music",
+"t": "Концерт Opalus Band",
+"c": "music",
+"w": "AEON Mall Thanh Khê, Sun Court",
+"u": "https://lifeofdanang.com/danang/aeon-opalus-band-2027-01-02",
+"d": [
+"2027-01-02"
+],
+"s": "19:00",
+"x": null
+},
+{
+"id": "022-music",
+"t": "Группа Doc Holiday",
+"c": "music",
+"w": "Dirty Fingers, 406 Võ Nguyên Giáp",
+"u": "https://lifeofdanang.com/danang/dirty-fingers-doc-holiday",
+"d": [
+"2027-01-02"
+],
+"s": null,
+"x": null
+},
+{
+"id": "023-music",
+"t": "Диджеи: Moti, Funkamel и гости",
+"c": "music",
+"w": "Kong 72, 20a Mỹ Đa Đông 12",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-02"
+],
+"s": "22:00",
+"x": null
+},
+{
+"id": "024-social",
+"t": "Обмен навыками: искусственный интеллект",
+"c": "social",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "11:00",
+"x": "13:00",
+"p": "Бесплатно",
+"n": "Просят заказать напиток"
+},
+{
+"id": "025-social",
+"t": "Девичий бранч",
+"c": "social",
+"w": "Idle, 88 Lê Hữu Trác",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "12:00",
+"x": null,
+"p": "100 000 ₫"
+},
+{
+"id": "026-social",
+"t": "Встреча авторов и предпринимателей",
+"c": "social",
+"w": "The Roof, 1A Võ Nguyên Giáp",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "15:00",
+"x": "18:30",
+"p": "Бесплатно"
+},
+{
+"id": "027-social",
+"t": "Paint & Vibes: рисуем на закате",
+"c": "social",
+"w": "The Roof, 1A Võ Nguyên Giáp",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "16:00",
+"x": "18:00",
+"p": "550 000 ₫",
+"n": "Материалы включены"
+},
+{
+"id": "028-sport",
+"t": "Футбол: «Дананг» — «Кантхо», Кубок Вьетнама",
+"c": "sport",
+"w": "Стадион Chi Lăng",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "18:00",
+"x": null,
+"big": 1
+},
+{
+"id": "029-music",
+"t": "First Sundays: музыка и коктейли",
+"c": "music",
+"w": "The Roof, 1A Võ Nguyên Giáp",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"d": [
+"2027-01-03"
+],
+"s": "18:00",
+"x": null,
+"p": "Бесплатно"
+},
+{
+"id": "030-social",
+"t": "Книжный клуб: Терри Пратчетт, «Санта-Хрякус»",
+"c": "social",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/danang/reality-book-club-hogfather-2027-01-06",
+"d": [
+"2027-01-06"
+],
+"s": "19:30",
+"x": "21:00"
+},
+{
+"id": "031-social",
+"t": "Founder Thursdays: встреча основателей",
+"c": "social",
+"w": "Wink Danang Riverside",
+"u": "https://lifeofdanang.com/danang/founder-thursdays-napa",
+"d": [
+"2027-01-07"
+],
+"s": "11:00",
+"x": "13:00"
+},
+{
+"id": "032-city",
+"t": "Праздник первой борозды",
+"c": "city",
+"w": "Деревня An Mỹ, Хойан",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-01-09",
+"to": "2027-01-10",
+"s": null,
+"x": null,
+"n": "Даты предварительные",
+"h": 1,
+"big": 1
+},
+{
+"id": "033-city",
+"t": "Праздник декоративных растений Cẩm Hà",
+"c": "city",
+"w": "Озеро Trảng Kèo, Хойан",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-01-16",
+"to": "2027-01-17",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "034-city",
+"t": "Выставка «30 лет роста»",
+"c": "city",
+"w": "Музей Дананга, 31 Trần Phú",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"f": "2027-01-01",
+"to": "2027-02-28",
+"s": null,
+"x": null
+},
+{
+"id": "035-city",
+"t": "Ночь фонарей в Хойане",
+"c": "city",
+"w": "Старый город Хойана",
+"u": "https://solonomads.com/guides/vietnam/hoi-an-lantern-festival",
+"d": [
+"2027-01-21",
+"2027-03-21",
+"2027-04-20",
+"2027-05-19"
+],
+"s": "18:00",
+"x": null,
+"n": "14-й день лунного месяца. Вход на набережную свободный",
+"h": 1,
+"big": 1
+},
+{
+"id": "036-city",
+"t": "Самая большая ночь фонарей в году",
+"c": "city",
+"w": "Старый город Хойана",
+"u": "https://solonomads.com/guides/vietnam/hoi-an-lantern-festival",
+"d": [
+"2027-02-19"
+],
+"s": "18:00",
+"x": null,
+"n": "Первое полнолуние лунного года, будет очень людно",
+"h": 1,
+"big": 1
+},
+{
+"id": "037-city",
+"t": "Цветочный рынок перед Тетом",
+"c": "city",
+"w": "Вокруг дворца спорта Tiên Sơn",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-01-27",
+"to": "2027-02-05",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "038-city",
+"t": "Тет: встреча лунного Нового года",
+"c": "city",
+"w": "Весь город",
+"u": "https://www.traveloka.com/vi-vn/explore/tips/holiday-lich-ban-phao-hoa-tet/473427",
+"d": [
+"2027-02-05"
+],
+"s": null,
+"x": null,
+"n": "Новый год наступает 6 февраля. Место и время салюта ещё не объявлены",
+"big": 1
+},
+{
+"id": "039-city",
+"t": "Праздник Тета в Хойане",
+"c": "city",
+"w": "Хойан",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-02-04",
+"to": "2027-02-10",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "040-city",
+"t": "Фестиваль Bà Chiêm Sơn",
+"c": "city",
+"w": "Chiêm Sơn",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-02-10",
+"to": "2027-02-12",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "041-city",
+"t": "Праздник Cầu Bông в овощной деревне",
+"c": "city",
+"w": "Деревня Trà Quế, Хойан",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"d": [
+"2027-02-15"
+],
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "042-city",
+"t": "Фестиваль общинного дома Túy Loan",
+"c": "city",
+"w": "Túy Loan",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-02-15",
+"to": "2027-02-16",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "043-city",
+"t": "Праздник ремёсел Kim Bồng",
+"c": "city",
+"w": "Деревня Kim Bồng, Хойан",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-02-16",
+"to": "2027-02-17",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "044-city",
+"t": "Ночь поэзии первого полнолуния",
+"c": "city",
+"w": "Улица Бать Данг",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"d": [
+"2027-02-20"
+],
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "045-city",
+"t": "Праздник первого полнолуния в Хойане",
+"c": "city",
+"w": "Хойан",
+"u": "https://danangpicks.com/vi/su-kien/tet-2027/",
+"f": "2027-02-20",
+"to": "2027-02-22",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "046-city",
+"t": "Фестиваль Bà Thu Bồn",
+"c": "city",
+"w": "Thu Bồn, Nông Sơn",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-03-17",
+"to": "2027-03-19",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "047-sport",
+"t": "Международный марафон Дананга",
+"c": "sport",
+"w": "East Sea Park, Võ Nguyên Giáp",
+"u": "https://rundanang.com/en/race-info/",
+"d": [
+"2027-03-21"
+],
+"s": "03:00",
+"x": null,
+"n": "Старт 42 км в 3:00. Стартовые пакеты выдают 19–20 марта",
+"big": 1
+},
+{
+"id": "048-city",
+"t": "Фестиваль Quán Thế Âm у Мраморных гор",
+"c": "city",
+"w": "Ngũ Hành Sơn",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"d": [
+"2027-03-26"
+],
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "049-music",
+"t": "Международный фестиваль хоров",
+"c": "music",
+"w": "Хойан и Дананг",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-04-17",
+"to": "2027-04-21",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "050-city",
+"t": "Фестиваль аозай",
+"c": "city",
+"w": "Бать Данг и Музей Дананга",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-04-24",
+"to": "2027-04-26",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "051-sport",
+"t": "IRONMAN Vietnam и IRONMAN 70.3",
+"c": "sport",
+"w": "East Sea Park",
+"u": "https://www.ahotu.com/calendar/da-nang-vnm",
+"d": [
+"2027-05-09"
+],
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "052-city",
+"t": "Фестиваль Хойан — Япония",
+"c": "city",
+"w": "Старый город Хойана",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-05-28",
+"to": "2027-05-30",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "053-city",
+"t": "Фестиваль азиатского кино",
+"c": "city",
+"w": "Ariyana Convention Centre",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-06-27",
+"to": "2027-07-03",
+"s": null,
+"x": null,
+"n": "Даты предварительные",
+"big": 1
+},
+{
+"id": "054-city",
+"t": "Фестиваль Вьетнам — Япония",
+"c": "city",
+"w": "East Sea Park",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-07-09",
+"to": "2027-07-12",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "055-city",
+"t": "Фестиваль Вьетнам — Корея",
+"c": "city",
+"w": "East Sea Park",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-08-06",
+"to": "2027-08-09",
+"s": null,
+"x": null,
+"big": 1
+},
+{
+"id": "056-city",
+"t": "Праздник гончаров Thanh Hà",
+"c": "city",
+"w": "Деревня Thanh Hà, Хойан",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"f": "2027-08-10",
+"to": "2027-08-11",
+"s": null,
+"x": null,
+"h": 1,
+"big": 1
+},
+{
+"id": "057-city",
+"t": "Мост Дракона: огонь и вода",
+"c": "city",
+"w": "Мост Дракона",
+"u": "https://danangfantasticity.com/en/the-dragon-show",
+"dow": [
+5,
+6,
+0
+],
+"s": "21:00",
+"x": null,
+"p": "Бесплатно",
+"n": "Приходите минут за 30, чтобы занять место"
+},
+{
+"id": "058-city",
+"t": "Танцы чампа",
+"c": "city",
+"w": "Музей чамской скульптуры",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"d": [
+"2027-01-15",
+"2027-01-30",
+"2027-02-15",
+"2027-03-15",
+"2027-03-30"
+],
+"s": null,
+"x": null
+},
+{
+"id": "059-music",
+"t": "Уличная музыка у моста Чан Тхи Ли",
+"c": "music",
+"w": "Восточный берег, мост Trần Thị Lý",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"d": [
+"2027-01-09",
+"2027-02-13",
+"2027-03-13",
+"2027-04-10"
+],
+"s": "20:00",
+"x": null
+},
+{
+"id": "060-city",
+"t": "Народная игра-песня бай-чой",
+"c": "city",
+"w": "Мост Дракона, восточный берег, южная сторона",
+"u": "https://danangpicks.com/vi/su-kien/lich-su-kien/",
+"dow": [
+6,
+0
+],
+"s": null,
+"x": null
+},
+{
+"id": "061-sport",
+"t": "Городская пробежка TAG",
+"c": "sport",
+"w": "Стадион Sơn Trà, Nguyễn Thiếp",
+"u": "https://lifeofdanang.com/danang/weekly-tag-city-run",
+"dow": [
+1
+],
+"s": "18:30",
+"x": null
+},
+{
+"id": "062-sport",
+"t": "Беговая тренировка TAG на стадионе",
+"c": "sport",
+"w": "Стадион Sơn Trà, Nguyễn Thiếp",
+"u": "https://lifeofdanang.com/danang/weekly-tag-track-wednesday",
+"dow": [
+3
+],
+"s": "18:30",
+"x": null
+},
+{
+"id": "063-sport",
+"t": "Длинная пробежка TAG у моря",
+"c": "sport",
+"w": "Recharged, 15 Mỹ Khê 6",
+"u": "https://lifeofdanang.com/danang/weekly-tag-saturday-long-run",
+"dow": [
+6
+],
+"s": "06:00",
+"x": null
+},
+{
+"id": "064-sport",
+"t": "Пробежка с диджеем и ледяными ваннами",
+"c": "sport",
+"w": "TamTay Fitness Center",
+"u": "https://www.theroofdanang.com/page/digital-nomads-expats-da-nang",
+"dow": [
+2
+],
+"s": "18:30",
+"x": null,
+"k": "сентябрь 2026"
+},
+{
+"id": "065-sport",
+"t": "Пиклбол для всех",
+"c": "sport",
+"w": "Ariyana Pickleball, 107 Võ Nguyên Giáp",
+"u": "https://lifeofdanang.com/danang/weekly-ariyana-social-pickleball",
+"dow": [
+6
+],
+"s": "18:00",
+"x": "20:00"
+},
+{
+"id": "066-sport",
+"t": "HYROX 90: тренировка в парах",
+"c": "sport",
+"w": "Engine Room, 05-07 Dương Khuê",
+"u": "https://lifeofdanang.com/danang/weekly-engine-room-hyrox-90",
+"dow": [
+6
+],
+"s": "09:00",
+"x": "10:30"
+},
+{
+"id": "067-sport",
+"t": "Муай-тай для новичков",
+"c": "sport",
+"w": "Da Nang Muay Thai, 6 Khuê Mỹ Đông 1",
+"u": "https://lifeofdanang.com/danang/weekly-danang-muay-thai-beginners",
+"dow": [
+1,
+2,
+3,
+4,
+5
+],
+"s": "10:30",
+"x": "12:00"
+},
+{
+"id": "068-sport",
+"t": "Самооборона",
+"c": "sport",
+"w": "Fighter MMA, 01 Trần Quang Diệu",
+"u": "https://lifeofdanang.com/danang/weekly-fighter-mma-self-defence-sunday",
+"dow": [
+0
+],
+"s": "10:00",
+"x": "12:00"
+},
+{
+"id": "069-sport",
+"t": "Йога для начинающих",
+"c": "sport",
+"w": "Mandir Danang, 61 Tiểu La",
+"u": "https://lifeofdanang.com/danang/weekly-mandir-beginner-wednesday",
+"dow": [
+3
+],
+"s": "18:15",
+"x": null
+},
+{
+"id": "070-sport",
+"t": "Мягкая хатха-йога",
+"c": "sport",
+"w": "Ace Hub, 74 Bà Huyện Thanh Quan",
+"u": "https://lifeofdanang.com/danang/weekly-ace-hub-root-to-bloom-hatha",
+"dow": [
+6
+],
+"s": "10:00",
+"x": "11:00"
+},
+{
+"id": "071-sport",
+"t": "Инь-йога и поющие чаши",
+"c": "sport",
+"w": "Root Studio, 53 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/danang/weekly-root-studio-yin-sound-wednesday",
+"dow": [
+3
+],
+"s": "18:30",
+"x": "19:45"
+},
+{
+"id": "072-sport",
+"t": "Акройога",
+"c": "sport",
+"w": "Ace Hub, 74 Bà Huyện Thanh Quan",
+"u": "https://lifeofdanang.com/danang/weekly-ace-hub-acroyoga",
+"dow": [
+1,
+2
+],
+"s": "11:15",
+"x": null,
+"n": "Понедельник: первый уровень, вторник: второй"
+},
+{
+"id": "073-sport",
+"t": "Йога и цигун",
+"c": "sport",
+"w": "Marriott Non Nước, Trường Sa",
+"u": "https://lifeofdanang.com/danang/weekly-marriott-non-nuoc-sunday-qigong",
+"dow": [
+0
+],
+"s": "16:00",
+"x": "18:00"
+},
+{
+"id": "074-social",
+"t": "Кофе фрилансеров",
+"c": "social",
+"w": "Ace Hub, 74 Bà Huyện Thanh Quan",
+"u": "https://lifeofdanang.com/danang/freelance-cafe-meetup-ace-hub",
+"dow": [
+3
+],
+"s": "14:30",
+"x": "16:30"
+},
+{
+"id": "075-social",
+"t": "Встреча про ИИ за кофе",
+"c": "social",
+"w": "Webe Coffee, 14-16 Nguyễn Hữu Thông",
+"u": "https://lifeofdanang.com/danang/weekly-ai-fusion-labs-sunday",
+"dow": [
+0
+],
+"s": "11:00",
+"x": "13:00"
+},
+{
+"id": "076-social",
+"t": "Встреча кочевников и экспатов",
+"c": "social",
+"w": "The Three Musketeers, 3 Hoàng Kế Viêm",
+"u": "https://lifeofdanang.com/danang/weekly-da-nang-nomads-meetup",
+"dow": [
+4
+],
+"s": "20:00",
+"x": null
+},
+{
+"id": "077-social",
+"t": "Встреча предпринимателей и кочевников",
+"c": "social",
+"w": "My Casa, 53 Morrison",
+"u": "https://www.theroofdanang.com/page/digital-nomads-expats-da-nang",
+"dow": [
+2
+],
+"s": "19:00",
+"x": "22:00",
+"p": "Бесплатно",
+"k": "сентябрь 2026"
+},
+{
+"id": "078-social",
+"t": "TA + TÂY: знакомства вьетнамцев и иностранцев",
+"c": "social",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/danang/weekly-reality-ta-tay-friday",
+"dow": [
+5
+],
+"s": "20:30",
+"x": null
+},
+{
+"id": "079-social",
+"t": "Вьетнамский разговорный клуб",
+"c": "social",
+"w": "The Workshop, 35 Chế Lan Viên",
+"u": "https://lifeofdanang.com/danang/weekly-workshop-vietnamese-club-saturday",
+"dow": [
+6
+],
+"s": "15:00",
+"x": "16:30"
+},
+{
+"id": "080-social",
+"t": "Философский клуб",
+"c": "social",
+"w": "Emo's, 16 Mỹ Khê 4",
+"u": "https://lifeofdanang.com/danang/weekly-practical-philosophy-meetup-saturday",
+"dow": [
+6
+],
+"s": "14:00",
+"x": "16:00"
+},
+{
+"id": "081-games",
+"t": "Настольные игры",
+"c": "games",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/danang/weekly-reality-board-game-monday",
+"dow": [
+1
+],
+"s": "19:00",
+"x": null
+},
+{
+"id": "082-games",
+"t": "Знакомства и настолки",
+"c": "games",
+"w": "The Living Room, 22 Vũ Mộng Nguyên",
+"u": "https://lifeofdanang.com/danang/weekly-living-room-socialize-board-games",
+"dow": [
+2
+],
+"s": "19:00",
+"x": null
+},
+{
+"id": "083-games",
+"t": "Blood on the Clocktower для новичков",
+"c": "games",
+"w": "The Living Room, 22 Vũ Mộng Nguyên",
+"u": "https://lifeofdanang.com/danang/weekly-living-room-blood-on-the-clocktower",
+"dow": [
+1
+],
+"s": "17:30",
+"x": null,
+"n": "17:30 правила, 18:00 игра"
+},
+{
+"id": "084-games",
+"t": "GeoGuessr: битва знатоков карт",
+"c": "games",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://lifeofdanang.com/danang/weekly-reality-geoguessr-thursday",
+"dow": [
+4
+],
+"s": "19:00",
+"x": "20:30"
+},
+{
+"id": "085-games",
+"t": "Командный квиз",
+"c": "games",
+"w": "The Workshop, 35 Chế Lan Viên",
+"u": "https://lifeofdanang.com/danang/weekly-workshop-quiz-thursday",
+"dow": [
+4
+],
+"s": "20:00",
+"x": "22:00"
+},
+{
+"id": "086-games",
+"t": "Квиз в ирландском баре",
+"c": "games",
+"w": "Embassy, 93 Hoàng Kế Viêm",
+"u": "https://lifeofdanang.com/danang/weekly-embassy-quiz-wednesday",
+"dow": [
+3
+],
+"s": "19:00",
+"x": null
+},
+{
+"id": "087-games",
+"t": "Trivia Night",
+"c": "games",
+"w": "The Living Room, 22 Vũ Mộng Nguyên",
+"u": "https://lifeofdanang.com/danang/weekly-living-room-trivia-night",
+"dow": [
+5
+],
+"s": "20:00",
+"x": null,
+"p": "100 000 ₫",
+"n": "Запись с 19:30"
+},
+{
+"id": "088-games",
+"t": "Квиз в Le Funky Donkey",
+"c": "games",
+"w": "61 Ngô Thì Sĩ",
+"u": "https://lifeofdanang.com/danang/weekly-funky-donkey-quiz-friday",
+"dow": [
+5
+],
+"s": "21:00",
+"x": null,
+"p": "Бесплатно"
+},
+{
+"id": "089-games",
+"t": "Воскресный квиз",
+"c": "games",
+"w": "REALITY, 86 Mai Thúc Lân",
+"u": "https://www.theroofdanang.com/page/digital-nomads-expats-da-nang",
+"dow": [
+0
+],
+"s": "20:00",
+"x": null,
+"p": "50 000 ₫",
+"k": "сентябрь 2026"
+},
+{
+"id": "090-social",
+"t": "Импровизация: открытая сцена",
+"c": "social",
+"w": "The Workshop, 35 Chế Lan Viên",
+"u": "https://www.theroofdanang.com/page/digital-nomads-expats-da-nang",
+"dow": [
+2
+],
+"s": "20:00",
+"x": null,
+"p": "Донат",
+"k": "сентябрь 2026"
+},
+{
+"id": "091-music",
+"t": "Живой джаз: Hat Jazz",
+"c": "music",
+"w": "The Craftsman, 48 Phan Tứ",
+"u": "https://www.theroofdanang.com/page/digital-nomads-expats-da-nang",
+"dow": [
+5
+],
+"s": "21:15",
+"x": null,
+"p": "50 000 ₫",
+"k": "сентябрь 2026"
+},
+{
+"id": "092-music",
+"t": "The City Band",
+"c": "music",
+"w": "The 1920s Lounge, 53 Trần Quốc Toản",
+"u": "https://lifeofdanang.com/danang/weekly-the-1920s-lounge-saturday",
+"dow": [
+6
+],
+"s": null,
+"x": null
+},
+{
+"id": "093-music",
+"t": "Открытый микрофон",
+"c": "music",
+"w": "Kong 72, 20a Mỹ Đa Đông 12",
+"u": "https://lifeofdanang.com/vi/danang/cuoi-tuan-nay",
+"dow": [
+0
+],
+"s": "21:00",
+"x": null
+},
+{
+"id": "094-games",
+"t": "Мафия: три игры вечером пятницы",
+"c": "games",
+"w": "NU Arrows, Mỹ An",
+"u": "https://t.me/DanangMafia/249",
+"d": [
+"2027-01-01"
+],
+"s": "18:30",
+"x": null,
+"p": "200 000–250 000 ₫",
+"n": "Сбор в 18:30, игра в 18:45. 18 мест, запись через @DanangMafiaBot. Предоплата 200 000 ₫, на месте 250 000 ₫"
+},
+{
+"id": "095-games",
+"t": "Мафия в субботу",
+"c": "games",
+"w": "NU Arrows, Mỹ An",
+"u": "https://t.me/DanangMafia/251",
+"d": [
+"2027-01-02"
+],
+"s": "18:30",
+"x": null,
+"p": "200 000–250 000 ₫",
+"n": "Сбор в 18:30, игра в 18:45. 18 мест, запись через @DanangMafiaBot. Предоплата 200 000 ₫, на месте 250 000 ₫"
+},
+{
+"id": "096-music",
+"t": "Dance Unity Party: танцы",
+"c": "music",
+"w": "Dragon Bar",
+"u": "https://svoivsegda.com/afisha/da-nang/dance-unity-party/",
+"d": [
+"2027-01-01"
+],
+"s": "21:15",
+"x": "23:30",
+"p": "100 000 ₫"
+},
+{
+"id": "097-social",
+"t": "Мастер-класс «Важность праздников и ритуалов»",
+"c": "social",
+"w": "Workshop",
+"u": "https://svoivsegda.com/afisha/da-nang/vazhnost-prazdnikov-i-ritualov/",
+"d": [
+"2027-01-02"
+],
+"s": "14:00",
+"x": null,
+"p": "Донат и заказ из меню"
+},
+{
+"id": "098-music",
+"t": "«Гитарник»: песни под гитару на пляже",
+"c": "music",
+"w": "Пляж Ми Ан (Mỹ An)",
+"u": "https://svoivsegda.com/afisha/da-nang/gitarnik-45/",
+"d": [
+"2027-01-02",
+"2027-01-09"
+],
+"s": "21:30",
+"x": null,
+"p": "Донат от 50 000 ₫"
+},
+{
+"id": "099-social",
+"t": "Киновечер с обсуждением: «Клара и Солнце»",
+"c": "social",
+"w": "Tổ càphê",
+"u": "https://t.me/svoidanang/406",
+"d": [
+"2027-01-03"
+],
+"s": "18:00",
+"x": null,
+"p": "200 000 ₫",
+"n": "На русском. Запись через @SVOI_Events_Bot"
+},
+{
+"id": "100-social",
+"t": "Разговорный английский клуб: эмоции",
+"c": "social",
+"w": "NU ARROWS Coffee, Bắc Mỹ An",
+"u": "https://svoivsegda.com/afisha/da-nang/da-nang-english-speaking-club-razgovor-ob-emotsiyah/",
+"d": [
+"2027-01-03"
+],
+"s": "19:00",
+"x": null,
+"p": "Донат, советуют 50 000 ₫"
+},
+{
+"id": "101-games",
+"t": "«Квиз, плиз!»",
+"c": "games",
+"w": "Hai Linh Coffee",
+"u": "https://svoivsegda.com/afisha/da-nang/kviz-pliz/",
+"d": [
+"2027-01-03"
+],
+"s": "19:00",
+"x": null,
+"p": "200 000 ₫"
+},
+{
+"id": "102-social",
+"t": "Magic Night: вечер фокусов",
+"c": "social",
+"w": "Illusion Cafe",
+"u": "https://svoivsegda.com/afisha/da-nang/magic-night-christmas-edition/",
+"d": [
+"2027-01-04"
+],
+"s": "18:00",
+"x": null,
+"p": "от 199 000 ₫"
+}
+]
+}

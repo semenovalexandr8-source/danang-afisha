@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>Афиша Дананга</title>
+<meta name="description" content="События, места и аренда в Дананге и Хойане">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c2226);--ink:light-dark(#0d2b30,#eef6f3);--mut:light-dark(#4c676b,#a3bdbd);--line:light-dark(#d9e4e2,#24444a);--sun:#ffc81f;--sea:light-dark(#0a5560,#08363e);--red:light-dark(#c8321c,#ff8a6e);--soft:light-dark(#fff4cf,#17363b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+.in{max-width:860px;margin:auto;padding-inline:16px}button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}:focus-visible{outline:3px solid var(--red);outline-offset:2px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--sun);color:#0d2b30;overflow:hidden}header .in{padding-top:calc(22px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
+h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}header p{margin:0;font-weight:500}
+header svg{display:block;width:100%;height:clamp(120px,24vw,190px);margin-top:4px}
+</style>
+<header><div class="in"><h1>Афиша Дананга</h1><p id="sum">Что происходит в городе и в Хойане</p></div>
+<svg viewBox="0 0 1000 200" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<circle cx="700" cy="96" r="66" fill="#fff3b8"/><path d="M0 128Q120 70 250 112T480 104T640 128H0Z" fill="#f0a81a"/><path d="M640 130Q780 62 1000 104V150H640Z" fill="#e99a14"/>
+<rect y="138" width="1000" height="62" fill="#0a5560"/><path d="M580 150h240M620 162h170M655 174h110" stroke="#ffe48a" stroke-width="4" stroke-linecap="round"/>
+<path d="M0 126H1000V137H0Z" fill="#0d2b30"/><g fill="#0a3b43"><path d="M180 137h26l6 50h-38zM430 137h26l6 50h-38zM690 137h26l6 50h-38z"/></g>
+<path d="M70 128C110 60 160 60 200 126S300 34 380 126S510 24 590 126S700 52 760 84" fill="none" stroke="#c8321c" stroke-width="17" stroke-linecap="round"/><path d="M70 124C110 56 160 56 200 122S300 30 380 122S510 20 590 122S700 48 760 80" fill="none" stroke="#ff7a4d" stroke-width="5" stroke-linecap="round"/>
+<path d="M742 62L766 40L772 58L800 50L792 66L838 76L806 86L834 98L778 102Q748 98 742 62Z" fill="#c8321c"/><circle cx="782" cy="70" r="5" fill="#fff3b8"/><path d="M70 128L38 100L52 128L30 140Z" fill="#c8321c"/>
+<path d="M842 84Q880 56 906 74Q930 54 972 72Q946 82 966 98Q920 94 900 108Q880 92 842 92Z" fill="#fff"/><path d="M850 87Q880 70 900 82Q920 72 940 80Q920 88 898 96Q880 88 850 89Z" fill="#ff7a4d"/>
+</svg></header>
+<style>
+nav{padding-top:var(--tg-top,0px);background:var(--sea);color:#fff;position:sticky;top:0;z-index:5}nav .in{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:12px 12px;text-decoration:none;font-weight:600;border-bottom:4px solid transparent;min-height:48px}nav a[aria-current]{border-color:var(--sun)}
+.days{display:flex;gap:6px;overflow-x:auto;padding:14px 0;scrollbar-width:none}.days button{flex:none;width:58px;min-height:68px;border:1px solid var(--line);border-radius:14px;background:none;padding:6px 0;line-height:1.2;font-size:14px}
+.days b{display:block;font-size:22px}.days .we{color:var(--red)}.days [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0d2b30}
+.find{display:flex;gap:8px;margin:0 0 10px}.find input{flex:1;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;background:var(--bg);font-size:16px}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:6px}.chips button{flex:none;min-height:44px;padding:0 15px;border-radius:22px;border:1px solid var(--line);background:none;font-weight:500}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h2{font-size:24px;line-height:1.15;margin:26px 0 4px;font-weight:800}h3{font-size:17px;margin:26px 0 0;color:var(--mut);font-weight:600}
+article{display:grid;grid-template-columns:86px minmax(0,1fr);gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line)}article.past{opacity:.55}
+.tm{font-weight:800;font-size:20px;line-height:1.25}.tm small{display:block;font-weight:500;font-size:13px;color:var(--mut)}
+h4{margin:0;font-size:18px;line-height:1.3;font-weight:600}article p{margin:3px 0 0;color:var(--mut);font-size:15px}.pr{color:var(--ink);font-weight:600}.nt{background:var(--soft);color:var(--ink)!important;border-radius:8px;padding:5px 10px;margin-top:8px!important;width:fit-content}
+.act{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.act>*{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:none;text-decoration:none;font-size:15px;font-weight:500}.act [aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#0d2b30;font-weight:600}
+.tip{margin:14px 0 0!important;padding:12px 14px!important;width:auto!important}.near{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sun);color:#0d2b30;text-decoration:none;font-weight:600;border-radius:14px;padding:14px 16px;margin-top:8px;min-height:56px}.near::after{content:"";flex:none;width:11px;height:11px;border:solid;border-width:3px 3px 0 0;transform:rotate(45deg)}article.pl{grid-template-columns:minmax(0,1fr)}
+.empty{padding:36px 0;color:var(--mut)}footer{background:var(--sea);color:#fff;margin-top:44px;padding-block:26px;font-size:15px}footer p{margin:0 0 10px;max-width:68ch}
+#say{position:fixed;inset:auto 16px 20px;margin:auto;width:fit-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9}
+#man{position:fixed;inset:auto 0 0;background:var(--bg);border-top:4px solid var(--sun);padding:16px;z-index:10}#man textarea{width:100%;height:130px;font:16px/1.4 inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px}
+@media(max-width:480px){.act{gap:5px}.act>*{padding:0 9px;font-size:14px}article{grid-template-columns:62px minmax(0,1fr);gap:4px 10px}.tm{font-size:17px}nav a{padding-inline:8px;font-size:15px}nav .in{padding-inline:8px;gap:0}}
+</style>
+<nav><div class="in"><a href="#days">Афиша</a><a href="#big">Главное</a><a href="#places">Места</a><a href="#rent">Аренда</a><a href="#mine">Мои <span id="cnt"></span></a></div></nav>
+<main class="in"><div class="days" id="days-row" aria-label="Выбор дня"></div>
+<div id="ctl"><div class="find"><input id="q" type="search" placeholder="Найти: бег, джаз, йога, Хойан" aria-label="Поиск по афише"></div><div class="chips" id="chips"></div><div class="chips" id="areas" hidden></div><a class="near" id="near" target="_blank" rel="noopener" hidden></a></div>
+<div id="list"><p class="empty">Загружаю афишу…</p></div></main>
+<footer><div class="in"><p id="upd"></p><p>Расписания меняются: перед выходом откройте «Сайт» и проверьте у организатора. Время указано местное, Дананг.</p><p>Цены и часы мест взяты из путеводителей и с сайтов компаний, это не реклама и не наша рекомендация. Уточняйте перед поездкой.</p><p>Источники афиши: Danang Fantasticity (туристический портал города), Life of Da Nang, Danang Picks, The Roof, «Свои везде», «Афиша Своих в Дананге», «Мафия в Дананге», сайты организаторов.</p></div></footer>
+<div id="say" role="status" hidden></div><div id="man" hidden><textarea id="mt" readonly aria-label="Текст приглашения"></textarea><div class="act"><button id="mc">Закрыть</button></div></div>
+<script>{
+// Имя бота без @ и короткое имя приложения из BotFather. Пока пусто, приглашения уходят без ссылки на афишу.
+const BOT='',APP='afisha';
+const W=window.Telegram&&window.Telegram.WebApp,tg=W&&W.initData?W:null,has=v=>{try{return tg&&tg.isVersionAtLeast(v)}catch{return false}};
+if(tg){tg.ready();tg.expand();const th=()=>document.documentElement.dataset.theme=tg.colorScheme=='dark'?'dark':'light';th();tg.onEvent('themeChanged',th);if(has('6.1')){tg.setHeaderColor('#ffc81f');tg.setBackgroundColor(tg.colorScheme=='dark'?'#0c2226':'#ffffff')}if(has('7.7'))tg.disableVerticalSwipes()}
+const appLink=p=>BOT?`https://t.me/${BOT}/${APP}${p?'?startapp='+p:''}`:'';
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=[['all','Всё'],['social','Кофе и встречи'],['sport','Спорт и йога'],['music','Музыка'],['games','Игры и квизы'],['city','Город и праздники'],['food','Еда'],['hoian','Хойан'],['free','Бесплатно']];
+const PC={places:[['all','Все'],['cafe','Кофейни'],['food','Рестораны'],['bar','Бары']],rent:[['all','Вся аренда'],['bike','Байки'],['car','Машины'],['gear','Техника'],['space','Залы и помещения']]},PN={cafe:'Кофейня',food:'Ресторан',bar:'Бар',bike:'Байки',car:'Машины',gear:'Техника',space:'Помещение'},AR=[['any','Весь город'],['beach','У пляжа, Ми Ан'],['sontra','Сон Ча'],['center','Центр'],['south','Юг, Кам Ле']];
+const NQ={cafe:['coffee shop','Кофейни рядом со мной'],food:['restaurant','Рестораны рядом со мной'],bar:['bar','Бары рядом со мной'],bike:['motorbike rental','Прокат байков рядом со мной'],car:['car rental','Прокат машин рядом со мной'],gear:['camera rental','Прокат техники рядом со мной'],space:['coworking space','Залы и коворкинги рядом со мной'],places:['coffee shop','Кофейни рядом со мной'],rent:['motorbike rental','Прокат байков рядом со мной']};
+const TIP={bike:'Перед арендой уточните залог, страховку и какие права нужны. Сфотографируйте байк со всех сторон. Залог лучше оставлять деньгами, а не паспортом.',car:'Спросите заранее, примут ли ваши права и что покрывает страховка.',gear:'Залог и договор обычно обязательны. Для съёмки с дрона узнайте про разрешение.'};
+const DN=['вс','пн','вт','ср','чт','пт','сб'],DF=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'],DE=['по воскресеньям','по понедельникам','по вторникам','по средам','по четвергам','по пятницам','по субботам'],MG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],MN=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+const P=s=>new Date(s+'T00:00:00Z'),S=d=>d.toISOString().slice(0,10),add=(s,n)=>{const d=P(s);d.setUTCDate(d.getUTCDate()+n);return S(d)},dw=s=>P(s).getUTCDay(),dm=s=>+s.slice(8)+' '+MG[+s.slice(5,7)-1];
+const now=()=>{const d=new Date(Date.now()+7*36e5).toISOString();return[d.slice(0,10),d.slice(11,16)]};
+let today=now()[0],day=today,cat='all',area='any',L=[],E=[],mine={};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
+try{mine=JSON.parse(ls('afisha-mine')||'{}')||{}}catch{}
+const save=()=>{for(const k in mine){const d=k.split('|')[1];if(d!='p'&&d<today)delete mine[k]}const v=JSON.stringify(mine);ls('afisha-mine',v);if(has('6.9')&&v.length<4000)tg.CloudStorage.setItem('mine',v,()=>{})};
+if(has('6.9'))tg.CloudStorage.getItem('mine',(e,v)=>{if(e||!v)return;try{const o=JSON.parse(v);if(o&&typeof o=='object'){mine=o;ls('afisha-mine',v);if(E.length)draw()}}catch{}});
+const on=(e,d)=>e.d?e.d.includes(d):e.dow?e.dow.includes(dw(d)):e.f<=d&&d<=e.to;
+const next=(e,from)=>{if(e.d)return e.d.find(x=>x>=from);if(e.f)return e.to<from?undefined:e.f>from?e.f:from;for(let i=0;i<7;i++)if(on(e,add(from,i)))return add(from,i)};
+const long=e=>e.f&&(P(e.to)-P(e.f))/864e5>5;
+const fit=e=>cat=='all'||(cat=='free'?/бесплатно|свободный/i.test(e.p||''):cat=='hoian'?e.h:e.c==cat);
+const past=(e,d,m)=>{const[t,h]=now();if(m=='big'&&e.f)return e.to<t;if(d<t)return true;if(d>t||!e.s)return false;if(e.x)return e.x>e.s&&e.x<h;return +h.slice(0,2)-+e.s.slice(0,2)>=3};
+const when=(e,d)=>e.f&&e.f!=e.to?(e.f.slice(5,7)==e.to.slice(5,7)?+e.f.slice(8)+'–'+dm(e.to):dm(e.f)+' – '+dm(e.to)):dm(d);
+function card(e,d,mode){const k=e.id+'|'+d,m=mine[k];
+ const t=mode?`${esc((mode=='big'?when(e,d):dm(d)).replace(/[а-я]{4,}/g,x=>x.slice(0,3)))}<small>${e.s?esc(e.s):e.f&&e.f!=e.to?'':DN[dw(d)]}</small>`:`${e.s?esc(e.s):'<small>время уточняйте</small>'}${e.x?`<small>до ${esc(e.x)}</small>`:''}`;
+ return `<article class="${past(e,d,mode)?'past':''}"><div class="tm" ${mode?'style="font-size:16px"':''}>${t}</div><div><h4>${esc(e.t)}</h4><p>${esc(e.w)}${e.p?` · <span class="pr">${esc(e.p)}</span>`:''}</p>${e.dow?`<p>${e.dow.length>4?'По будням':'Каждую неделю '+e.dow.map(x=>DE[x]).join(', ')}</p>`:!mode&&e.f&&e.f!=e.to?`<p>${when(e,d)}</p>`:''}${e.n?`<p class="nt">${esc(e.n)}</p>`:''}${e.k?`<p class="nt">Расписание за ${esc(e.k)}, уточните перед выходом</p>`:''}
+ <div class="act"><button data-go="${esc(k)}" aria-pressed="${!!m}">${m?'Иду':'Пойду'}</button><button data-inv="${esc(k)}">Позвать</button><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.w+' Da Nang')}" target="_blank" rel="noopener">Карта</a><a href="${/^https:/.test(e.u)?esc(e.u):'#'}" target="_blank" rel="noopener">Сайт</a></div></div></article>`}
+function place(e){const k=e.id+'|p',m=mine[k];return `<article class="pl"><div><h4>${esc(e.t)}</h4><p>${esc(PN[e.k])} · ${esc(e.w)}</p>${e.n?`<p style="color:var(--ink)">${esc(e.n)}</p>`:''}${e.p||e.h?`<p>${e.p?`<span class="pr">${esc(e.p)}</span>`:''}${e.p&&e.h?' · ':''}${e.h?'Часы: '+esc(e.h):''}</p>`:''}<div class="act"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.t.replace(/:.*/,'')+' '+(/\d/.test(e.w)?e.w.replace(/, \d.*этаж.*/,''):'')+' Da Nang')}" target="_blank" rel="noopener">Google Карта</a><button data-go="${esc(k)}" aria-pressed="${!!m}">${m?'Сохранено':'Сохранить'}</button><button data-inv="${esc(k)}">Позвать</button><a href="${/^https:/.test(e.u)?esc(e.u):'#'}" target="_blank" rel="noopener">Сайт</a></div></div></article>`}
+const byT=(a,b)=>(a.s||'99').localeCompare(b.s||'99');
+const view=()=>({'#big':'big','#mine':'mine','#places':'places','#rent':'rent'})[location.hash]||'days';
+function strip(){let h='';for(let i=0;i<35;i++){const d=add(today,i),w=dw(d);h+=`<button data-d="${d}" aria-pressed="${d==day}" aria-label="${DF[w]}, ${dm(d)}"><span class="${w%6?'':d==day?'':'we'}">${i?DN[w]:'сегодня'}</span><b>${+d.slice(8)}</b>${MG[+d.slice(5,7)-1].slice(0,3)}</button>`}$('days-row').innerHTML=h}
+function draw(){const v=view(),q=$('q').value.trim().toLowerCase();document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ const n=Object.keys(mine).filter(k=>k.endsWith('|p')||k.split('|')[1]>=today).length;$('cnt').textContent=n||'';$('days-row').hidden=v!='days'||!!q;$('ctl').hidden=v=='mine';
+ const pv=v=='places'||v=='rent',CC=pv?PC[v]:C;$('areas').hidden=$('near').hidden=!pv;$('q').placeholder=v=='places'?'Найти: солёный кофе, крыша, суп':v=='rent'?'Найти: скутер, GoPro, зал':'Найти: бег, джаз, йога, Хойан';
+ if(pv){$('areas').innerHTML=AR.map(c=>`<button data-a="${c[0]}" aria-pressed="${c[0]==area}">${c[1]}</button>`).join('');const x=NQ[cat]||NQ[v];$('near').textContent=x[1];$('near').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(x[0]+' near me')}
+ $('chips').innerHTML=CC.map(c=>`<button data-c="${c[0]}" aria-pressed="${c[0]==cat}">${c[1]}</button>`).join('');let h='';
+ if(v=='mine'){const r=Object.keys(mine).map(k=>{const[i,d]=k.split('|');return[E.find(e=>e.id==i),d]}).filter(x=>x[0]&&x[1]>=today&&x[1]!='p').sort((a,b)=>(a[1]+(a[0].s||'')).localeCompare(b[1]+(b[0].s||'')));h='<h2>Куда я иду</h2>'+(r.map(x=>card(x[0],x[1],'mine')).join('')||'<p class="empty">Пока пусто. Нажмите «Пойду» у события, и оно появится здесь. '+(tg?'Список виден только вам и сохраняется в вашем Telegram.':'Список хранится только в вашем браузере.')+'</p>');const sp=L.filter(e=>mine[e.id+'|p']);if(sp.length)h+='<h2>Сохранённые места</h2>'+sp.map(place).join('')}
+ else if(pv){const r=L.filter(e=>PC[v].some(c=>c[0]==e.k)&&(cat=='all'||e.k==cat)&&(area=='any'||e.r==area)&&(!q||(e.t+' '+e.w+' '+e.n+' '+PN[e.k]).toLowerCase().includes(q)));h=(TIP[cat]?`<p class="nt tip">${TIP[cat]}</p>`:'')+PC[v].filter(c=>c[0]!='all').map(c=>{const g=r.filter(e=>e.k==c[0]);return g.length?`<h2>${c[1]}</h2>`+g.map(place).join(''):''}).join('');if(!r.length)h+='<p class="empty">Здесь пока ничего нет. Выберите другой район или откройте поиск рядом в Google Картах.</p>'}
+ else if(q){const r=E.filter(e=>fit(e)&&(e.t+' '+e.w+' '+(e.n||'')+' '+(C.find(c=>c[0]==e.c)||[])[1]+(e.h?' Хойан':'')+(/пробежка|бегов|марафон/i.test(e.t)?' бег':'')).toLowerCase().includes(q)).map(e=>[e,next(e,today)]).filter(x=>x[1]).sort((a,b)=>a[1].localeCompare(b[1]));h=`<h2>Найдено: ${r.length}</h2>`+(r.map(x=>card(x[0],x[1],'q')).join('')||'<p class="empty">Ничего не нашлось. Попробуйте другое слово или тему «Всё».</p>')}
+ else if(v=='big'){let m='';const r=[];E.filter(e=>e.big&&fit(e)).forEach(e=>(e.d||[e.f]).forEach(d=>{if((e.to||d)>=today)r.push([e,d])}));r.sort((a,b)=>a[1].localeCompare(b[1]));r.forEach(([e,d])=>{const k=MN[+(d<today?today:d).slice(5,7)-1];if(k!=m)h+=`<h2>${m=k}</h2>`;h+=card(e,d,'big')});h=h||'<p class="empty">По этой теме крупных событий пока нет.</p>'}
+ else{const r=E.filter(e=>on(e,day)&&fit(e)),a=r.filter(e=>!long(e)).sort(byT),b=r.filter(long),f=a.filter(e=>!past(e,day)),o=a.filter(e=>past(e,day));h=`<h2>${day==today?'Сегодня':DF[dw(day)]}, ${dm(day)}</h2>`+(f.map(e=>card(e,day)).join('')||`<p class="empty">${o.length?'На сегодня остального уже нет.':'По этой теме на этот день ничего нет.'} Посмотрите соседние дни.</p>`)+(b.length?'<h3>Идёт в эти дни</h3>'+b.map(e=>card(e,day)).join(''):'')+(o.length?'<h3>Уже прошло</h3>'+o.map(e=>card(e,day)).join(''):'')}
+ $('list').innerHTML=h}
+let tm;const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(tm);tm=setTimeout(()=>$('say').hidden=true,2600)};
+document.addEventListener('click',ev=>{const a=ev.target.closest('a[target=_blank]');if(!a||!tg)return;ev.preventDefault();/^https:\/\/t\.me\//.test(a.href)&&has('6.1')?tg.openTelegramLink(a.href.replace('https://t.me/s/','https://t.me/')):tg.openLink(a.href)});
+document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;const g=b.dataset;
+ if(g.d){day=g.d;const x=$('days-row').scrollLeft;strip();$('days-row').scrollLeft=x;draw()}
+ else if(g.c){const x=$('chips').scrollLeft;cat=g.c;draw();$('chips').scrollLeft=x}
+ else if(g.a){const x=$('areas').scrollLeft;area=g.a;draw();$('areas').scrollLeft=x}
+ else if(g.go){mine[g.go]?delete mine[g.go]:mine[g.go]=1;save();const y=scrollY;draw();scrollTo(0,y);say(mine[g.go]?'Добавлено в «Мои»':'Убрано из «Моих»')}
+ else if(g.inv){const[i,d]=g.inv.split('|'),e=(d=='p'?L:E).find(x=>x.id==i),t=d=='p'?`Кто со мной?\n\n${e.t}\n${e.w}${e.n?'\n'+e.n:''}\nhttps://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.t+' '+e.w+' Da Nang')}`:`Выходи! Кто со мной?\n\n${e.t}\n${DF[dw(d)]}, ${dm(d)}${e.s?', '+e.s:''}\n${e.w}${e.p?'\n'+e.p:''}\n${e.u}`;if(has('6.1')){const u=appLink()||(d=='p'?`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(e.t+' '+e.w+' Da Nang')}`:e.u),x=t.split('\n').filter(l=>!/^https:/.test(l)).join('\n')+(appLink()?'\n\nВся афиша Дананга по ссылке':'');tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(u)}&text=${encodeURIComponent(x)}`);return}
+ try{await navigator.clipboard.writeText(t);say('Приглашение скопировано, вставьте его в чат')}catch{$('mt').value=t;$('man').hidden=false;$('mt').select()}}
+ else if(b.id=='mc')$('man').hidden=true});
+const sp=tg&&tg.initDataUnsafe&&tg.initDataUnsafe.start_param;if(/^(big|places|rent|mine)$/.test(sp||''))history.replaceState(null,'','#'+sp);
+if(has('6.1')){tg.BackButton.onClick(()=>{location.hash='#days'});const bb=()=>view()=='days'?tg.BackButton.hide():tg.BackButton.show();addEventListener('hashchange',bb);bb()}
+$('q').addEventListener('input',draw);addEventListener('hashchange',()=>{cat='all';area='any';$('q').value='';draw();scrollTo(0,0)});
+const V='?v='+today+now()[1].slice(0,2);fetch('places.json'+V).then(r=>r.json()).then(j=>{L=j.places;if(E.length)draw()}).catch(()=>{});
+fetch('events.json'+V).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{E=j.events;strip();draw();$('sum').textContent='События, места и аренда в Дананге и Хойане';$('upd').textContent='Афиша обновлена '+dm(j.updated)+' '+j.updated.slice(0,4)+'.'}).catch(()=>$('list').innerHTML='<p class="empty">Не получилось загрузить афишу. Обновите страницу.</p>');
+}</script></body></html>
