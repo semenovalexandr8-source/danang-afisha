@@ -14,11 +14,15 @@
 <style>
 header{background:var(--sun);color:#0d2b30;overflow:hidden}header .in{padding-top:calc(22px + var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px))}
 h1{font-size:clamp(32px,7vw,48px);line-height:1.05;font-weight:800;margin:0 0 6px;letter-spacing:-.02em}header p{margin:0;font-weight:500}
-header svg{display:block;width:100%;height:clamp(120px,24vw,190px);margin-top:4px}
+header svg{display:block;overflow:visible;width:100%;height:clamp(120px,24vw,190px);margin-top:4px}
 </style>
 <header><div class="in"><h1>Афиша Дананга</h1><p id="sum">Что происходит в городе и в Хойане</p></div>
 <svg id="drg" viewBox="0 0 1000 200" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<circle id="dsun" cx="700" cy="96" r="66" fill="#fff3b8"/><path d="M0 128Q120 70 250 112T480 104T640 128H0Z" fill="#f0a81a"/><path d="M640 130Q780 62 1000 104V150H640Z" fill="#e99a14"/>
+<defs><radialGradient id="sg"><stop offset=".45" stop-color="#fff8d6" stop-opacity=".95"/><stop offset="1" stop-color="#fff3b8" stop-opacity="0"/></radialGradient>
+<linearGradient id="sl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".5" stop-color="#ffffff"><animate attributeName="offset" values=".05;.95;.05" dur="6s" repeatCount="indefinite"/></stop><stop offset="1" stop-color="#ffe98f"/></linearGradient></defs>
+<g transform="translate(700 96)"><circle r="104" fill="url(#sg)" opacity=".7"><animate attributeName="r" values="96;118;96" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".55;1;.55" dur="4s" repeatCount="indefinite"/></circle>
+<path d="M73.8 -5.5L106.0 0.0L73.8 5.5ZM70.3 23.1L112.7 46.7L66.1 33.4ZM56.1 48.3L75.0 75.0L48.3 56.1ZM33.4 66.1L46.7 112.7L23.1 70.3ZM5.5 73.8L0.0 106.0L-5.5 73.8ZM-23.1 70.3L-46.7 112.7L-33.4 66.1ZM-48.3 56.1L-75.0 75.0L-56.1 48.3ZM-66.1 33.4L-112.7 46.7L-70.3 23.1ZM-73.8 5.5L-106.0 0.0L-73.8 -5.5ZM-70.3 -23.1L-112.7 -46.7L-66.1 -33.4ZM-56.1 -48.3L-75.0 -75.0L-48.3 -56.1ZM-33.4 -66.1L-46.7 -112.7L-23.1 -70.3ZM-5.5 -73.8L-0.0 -106.0L5.5 -73.8ZM23.1 -70.3L46.7 -112.7L33.4 -66.1ZM48.3 -56.1L75.0 -75.0L56.1 -48.3ZM66.1 -33.4L112.7 -46.7L70.3 -23.1Z" fill="#fff6cc" opacity=".8"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="48s" repeatCount="indefinite"/><animate attributeName="opacity" values=".45;.95;.45" dur="3s" repeatCount="indefinite"/></path>
+<circle id="dsun" r="66" fill="url(#sl)"/></g><path d="M0 128Q120 70 250 112T480 104T640 128H0Z" fill="#f0a81a"/><path d="M640 130Q780 62 1000 104V150H640Z" fill="#e99a14"/>
 <rect y="138" width="1000" height="62" fill="#0a5560"/><g id="dw" stroke="#ffe48a" stroke-width="4" stroke-linecap="round"><path d="M580 150h240"/><path d="M620 162h170"/><path d="M655 174h110"/></g>
 <path d="M0 126H1000V137H0Z" fill="#0d2b30"/><g fill="#0a3b43"><path d="M180 137h26l6 50h-38zM430 137h26l6 50h-38zM690 137h26l6 50h-38z"/></g>
 <path id="dt" d="M70 128L38 100L52 128L30 140Z" fill="#c8321c"/><path id="d1" d="M70 128C110 60 160 60 200 126S300 34 380 126S510 24 590 126S700 52 760 84" fill="none" stroke="#c8321c" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/><path id="d2" d="M70 124C110 56 160 56 200 122S300 30 380 122S510 20 590 122S700 48 760 80" fill="none" stroke="#ff7a4d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -31,14 +35,14 @@ header svg{display:block;width:100%;height:clamp(120px,24vw,190px);margin-top:4p
 if(!v)return;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const Y=(x,t)=>{const u=(x-70)/690,a=12+34*Math.sin(Math.PI*Math.min(1,u*1.15+.1));return 88+u*-6+a*Math.sin(x/25.5-t*1.9)};
 const N=12,q=[];for(let i=0;i<N;i++){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');sp.append(c);q.push(c)}
-let t0=performance.now(),fire=calm?1e12:1200;f.style.transformOrigin='836px 88px';
+let t0=performance.now(),fire=1200;
 const DUR=2600,GAP=7000;v.addEventListener('click',()=>{const n=performance.now()-t0;if(n>fire+DUR||n<fire)fire=n});
-const fr=()=>{if(document.hidden||v.getBoundingClientRect().bottom<0)return;const n=performance.now();const ms=n-t0,t=ms/(calm?2600:1000);let a='',b='';
+const fr=()=>{if(v.getBoundingClientRect().bottom<0)return;const n=performance.now();const ms=n-t0,t=ms/(calm?2600:1000);let a='',b='';
 for(let x=70;x<=760;x+=5){const y=Y(x,t);a+=(a?'L':'M')+x+' '+y.toFixed(1);b+=(b?'L':'M')+x+' '+(y-4).toFixed(1)}
 g('d1').setAttribute('d',a);g('d2').setAttribute('d',b);g('dt').setAttribute('transform',`translate(0 ${(Y(70,t)-128).toFixed(1)}) rotate(${(8*Math.sin(t*3)).toFixed(1)} 70 128)`);
 const hy=Y(760,t)-84,an=5*Math.sin(t*1.9+1);hd.setAttribute('transform',`translate(0 ${hy.toFixed(1)}) rotate(${an.toFixed(1)} 760 84)`);
 if(ms>fire+DUR+GAP)fire=ms;const k=(ms-fire)/DUR,on=k>=0&&k<=1,p=on?Math.min(1,k*5,(1-k)*4):0;
-f.style.opacity=p>0?1:0;f.style.transform=`scale(${(p*(.94+.08*Math.sin(t*31))).toFixed(3)},${(p*(1+.16*Math.sin(t*23))).toFixed(3)})`;
+f.setAttribute('opacity',p>0?1:0);f.setAttribute('transform',`translate(836 88) scale(${Math.max(.01,p*(.94+.08*Math.sin(t*31))).toFixed(3)} ${Math.max(.01,p*(1+.16*Math.sin(t*23))).toFixed(3)}) translate(-836 -88)`);
 q.forEach((c,i)=>{const z=(t*1.1+i/N)%1,o=on?p*(1-z):0;c.setAttribute('cx',(860+z*130).toFixed(1));c.setAttribute('cy',(88+hy+(i%5-2)*13*z-34*z*z).toFixed(1));c.setAttribute('r',(1.5+i%3*1.3).toFixed(1));c.setAttribute('opacity',o.toFixed(2))});
 g('de').setAttribute('ry',t%4.3<.14?.6:5);w.forEach((l,i)=>{l.setAttribute('transform',`translate(${(14*Math.sin(t*.9+i*2)).toFixed(1)} 0)`);l.setAttribute('opacity',(.75+.25*Math.sin(t*1.7+i*1.6)).toFixed(2))})};
 fr();setInterval(fr,33)})();
@@ -72,7 +76,7 @@ h4{margin:0;font-size:18px;line-height:1.3;font-weight:600}article p{margin:3px 
 <main class="in"><div class="days" id="days-row" aria-label="Выбор дня"></div>
 <div id="ctl"><div class="find"><input id="q" type="search" placeholder="Найти: бег, джаз, йога, Хойан" aria-label="Поиск по афише"></div><div class="chips" id="chips"></div><div class="chips" id="areas" hidden></div><a class="near" id="near" target="_blank" rel="noopener" hidden></a></div>
 <div id="list"><p class="empty">Загружаю афишу…</p></div></main>
-<footer><div class="in"><p id="upd"></p><p>Расписания меняются: перед выходом откройте «Сайт» и проверьте у организатора. Время указано местное, Дананг.</p><p>Цены и часы мест взяты из путеводителей и с сайтов компаний, это не реклама и не наша рекомендация. Уточняйте перед поездкой.</p><p>Объявления в «Барахолке» собраны автоматически из открытой группы @danang_barakholka и с вьетнамского сайта Chợ Tốt (chotot.com), переведены на русский, фото и ссылки ведут на оригинал. Мы их не проверяем и в сделках не участвуем.</p><p>Фото событий и мест показаны со страниц организаторов, городских порталов, путеводителей и Wikimedia Commons. С пометкой «Фото для примера» стоят снимки по теме, а не с самого события.</p><p>Источники афиши: Danang Fantasticity (туристический портал города), Life of Da Nang, Danang Picks, The Roof, «Свои везде», «Афиша Своих в Дананге», «Мафия в Дананге», сайты организаторов.</p></div></footer>
+<footer><div class="in"><p id="upd"></p><p>Версия приложения: 5</p><p>Расписания меняются: перед выходом откройте «Сайт» и проверьте у организатора. Время указано местное, Дананг.</p><p>Цены и часы мест взяты из путеводителей и с сайтов компаний, это не реклама и не наша рекомендация. Уточняйте перед поездкой.</p><p>Объявления в «Барахолке» собраны автоматически из открытой группы @danang_barakholka и с вьетнамского сайта Chợ Tốt (chotot.com), переведены на русский, фото и ссылки ведут на оригинал. Мы их не проверяем и в сделках не участвуем.</p><p>Фото событий и мест показаны со страниц организаторов, городских порталов, путеводителей и Wikimedia Commons. С пометкой «Фото для примера» стоят снимки по теме, а не с самого события.</p><p>Источники афиши: Danang Fantasticity (туристический портал города), Life of Da Nang, Danang Picks, The Roof, «Свои везде», «Афиша Своих в Дананге», «Мафия в Дананге», сайты организаторов.</p></div></footer>
 <div id="pv" role="dialog" aria-modal="true" aria-label="Фото" hidden><div class="top"><b id="pt"></b><button id="pc">Закрыть</button></div><div id="pr" tabindex="0"></div><div class="bot"><button id="pb" aria-label="Предыдущее фото">Назад</button><span id="pn" aria-live="polite"></span><button id="pf" aria-label="Следующее фото">Дальше</button></div><a id="pcr" target="_blank" rel="noopener" hidden></a><div class="bot" style="justify-content:center;padding-top:0"><a class="go" id="pg" target="_blank" rel="noopener">Написать продавцу</a></div></div><div id="say" role="status" hidden></div><div id="man" hidden><textarea id="mt" readonly aria-label="Текст приглашения"></textarea><div class="act"><button id="mc">Закрыть</button></div></div>
 <script>{
 // Имя бота без @ и короткое имя приложения из BotFather.
