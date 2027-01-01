@@ -2,7 +2,7 @@
 import json, os, sys, urllib.error, urllib.request
 
 TOKEN = os.environ.get("BOT_TOKEN", "").strip()
-GROUP = "Выходи"                       # слово из названия группы
+GROUP = "@vyhodi_danang"                # адрес публичной группы
 APP = "https://t.me/vyhodi_danang_bot/afisha"
 TEXT = "<b>Афиша Дананга</b>\nСобытия, места и аренда. Нажмите кнопку 👇"
 
@@ -29,17 +29,7 @@ if not TOKEN:
 if not call("getMe").get("ok"):
     stop("Telegram не принял ключ бота. Проверьте, что BOT_TOKEN скопирован целиком.")
 
-updates = call("getUpdates", timeout=5, allowed_updates=["my_chat_member", "message"])
-if not updates.get("ok"):
-    stop("Не удалось получить события бота: " + updates.get("description", ""))
-chat = None
-for u in updates["result"]:
-    m = u.get("my_chat_member")
-    if m and GROUP in (m["chat"].get("title") or "") and m["new_chat_member"]["status"] == "administrator":
-        chat = m["chat"]["id"]
-if chat is None:
-    stop("Бот не видит группу. Сделайте его администратором заново и запустите ещё раз в течение суток.")
-
+chat = GROUP
 message = dict(text=TEXT, parse_mode="HTML", link_preview_options={"is_disabled": True},
                reply_markup={"inline_keyboard": [[{"text": "Афиша", "url": APP}]]})
 sent = call("sendMessage", chat_id=chat, **message)
