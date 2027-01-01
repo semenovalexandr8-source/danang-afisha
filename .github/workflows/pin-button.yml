@@ -1,0 +1,14 @@
+name: Кнопка «Афиша» в закрепе
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/pin_button.py
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
