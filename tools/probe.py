@@ -1,37 +1,29 @@
-import json,re,html,urllib.request,urllib.parse,concurrent.futures as cf
-from html.parser import HTMLParser
-E=json.load(open('events.json'))['events'];P=json.load(open('places.json'))['places']
-U=list(dict.fromkeys(x['u'] for x in E+P))+["https://lifeofdanang.com/danang","https://lifeofdanang.com/vi/danang"]
-class H(HTMLParser):
-    def __init__(s,base):super().__init__();s.b=base;s.og='';s.im=[];s.h='';s.buf=None;s.lk=[];s.a=None
-    def handle_starttag(s,t,a):
-        a=dict(a)
-        if t=='meta' and (a.get('property') or a.get('name')) in('og:image','twitter:image') and not s.og:s.og=a.get('content') or ''
-        if t in('h1','h2','h3','h4','strong'):s.buf=''
-        if t=='a':s.a=[urllib.parse.urljoin(s.b,a.get('href') or ''),'']
-        if t=='img':
-            c=[a.get(k) for k in('data-lazy-src','data-src','data-original','src')]+[(a.get(k) or '').split(',')[-1].strip().split(' ')[0] for k in('data-srcset','srcset')]
-            u=next((x for x in c if x and not x.startswith('data:')),'')
-            if u:s.im.append((s.h[:70],(a.get('alt') or '')[:70],urllib.parse.urljoin(s.b,u)))
-            if s.a and a.get('alt'):s.a[1]+=' '+a['alt']
-    def handle_endtag(s,t):
-        if t in('h1','h2','h3','h4','strong') and s.buf is not None:
-            if len(s.buf.strip())>2:s.h=s.buf.strip()
-            s.buf=None
-        if t=='a' and s.a:s.lk.append(s.a);s.a=None
-    def handle_data(s,d):
-        if s.buf is not None:s.buf+=d
-        if s.a:s.a[1]+=d
-def one(u):
-    v=u+'?embed=1' if 't.me/' in u else u
-    try:
-        r=urllib.request.urlopen(urllib.request.Request(v,headers={'User-Agent':'Mozilla/5.0 (compatible; AfishaDanangBot/1.0; +https://semenovalexandr8-source.github.io/danang-afisha/)','Accept':'text/html'}),timeout=30);s=r.read().decode('utf-8','replace')
-    except Exception as e:return u,dict(err=str(e)[:80])
-    h=H(r.geturl())
-    try:h.feed(s)
-    except Exception as e:pass
-    tg=[m for m in re.findall(r"background-image:url\('(https://[^']+)'",s)] if 't.me/' in u else []
-    return u,dict(og=urllib.parse.urljoin(u,html.unescape(h.og)) if h.og else '',im=h.im,tg=tg,lk=[l for l in h.lk if re.search('lifeofdanang.com/(vi/)?danang/',l[0])] if 'lifeofdanang' in u and 'weekly' not in u else [])
-O=dict(cf.ThreadPoolExecutor(5).map(one,U))
-json.dump(O,open('/tmp/o.json','w'),ensure_ascii=False)
-print({k:v.get('err') for k,v in O.items() if v.get('err')})
+import json,re,html,io,time,urllib.request,urllib.parse
+from PIL import Image,ImageDraw
+UA={'User-Agent':'AfishaDanangBot/1.0 (https://semenovalexandr8-source.github.io/danang-afisha/)'}
+Q=json.load(open('tools/q.json'));R={}
+def get(u):
+    for n in range(4):
+        try:return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=30).read()
+        except Exception as e:time.sleep(3*(n+1));er=e
+    return b''
+for k,q in Q.items():
+    a=dict(action='query',format='json',generator='search',gsrsearch='filetype:bitmap '+q,gsrnamespace=6,gsrlimit=6,prop='imageinfo',iiprop='url|extmetadata|size',iiurlwidth=960)
+    try:p=json.loads(get('https://commons.wikimedia.org/w/api.php?'+urllib.parse.urlencode(a)))['query']['pages'].values()
+    except Exception as e:R[k]=[];continue
+    L=[]
+    for x in sorted(p,key=lambda x:x['index']):
+        i=x['imageinfo'][0];m=i.get('extmetadata',{});t=lambda z:re.sub('<[^>]+>','',html.unescape(m.get(z,{}).get('value','')))[:60].strip()
+        L.append(dict(t=x['title'][5:],u=i.get('thumburl') or i['url'],p=i['descriptionurl'],l=t('LicenseShortName'),a=t('Artist')))
+    R[k]=L;time.sleep(.5)
+W=230;H=170;ks=list(R);N=0
+for pg in range(0,len(ks),11):
+    S=Image.new('RGB',(6*W,11*H),'#fff');d=ImageDraw.Draw(S)
+    for r,k in enumerate(ks[pg:pg+11]):
+        for c,x in enumerate(R[k][:6]):
+            try:
+                im=Image.open(io.BytesIO(get(x['u'].replace('/960px-','/330px-')) or get(x['u']))).convert('RGB');im.thumbnail((W-4,H-18));S.paste(im,(c*W,r*H+14))
+            except Exception as e:pass
+            d.text((c*W+2,r*H+1),f'{k}#{c} {x["t"][:24]}'.encode('ascii','replace').decode(),fill='black');time.sleep(.15)
+    S.save(f'/tmp/out/s{pg//11}.jpg',quality=80)
+json.dump(R,open('/tmp/out/o.json','w'),ensure_ascii=False)
