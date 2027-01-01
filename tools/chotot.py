@@ -88,7 +88,7 @@ def main():
                 name2 = next((r for rx, r in RU if re.search(rx, t.lower())), name2)
             got[lid] = dict(id=f"c{lid}", k="tech" if re.search(GAME, t.lower()) else k, t=t[:1].upper() + t[1:90], n=name2 + (f", {area}" if area else ""),
                             p=p, v=price if price >= 10000 else 0 if p else None, d=d.date().isoformat(), ts=int(ms / 1000),
-                            f=[i for i in dict.fromkeys(z.get("image") or "" for z in a.get("image_thumbnails") or []) if i.startswith("https://cdn.chotot.com/")][:10] or [i for i in [a.get("image")] if i],
+                            f=[i for i in dict.fromkeys(max([z.get("image") or "" for z in a.get("image_thumbnails") or []], [z if isinstance(z, str) else "" for z in a.get("images") or []], key=len)) if i.startswith("https://cdn.chotot.com/")][:10] or [i for i in [a.get("image")] if i],
                             u=f"{h}/{lid}.htm", seen=NOW.date().isoformat()); n += 1
         print(k, name, len(ads), "взято", n)
     if not ok:
