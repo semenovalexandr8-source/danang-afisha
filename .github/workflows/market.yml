@@ -5,7 +5,7 @@ on:
     - cron: "23 0,10 * * *"   # 7:23 и 17:23 в Дананге
   push:
     branches: [main]
-    paths: [tools/market.py, tools/chotot.py, tools/vi_ru.py, ru.json]
+    paths: [tools/market.py, tools/chotot.py, tools/vi_ru.py, ru.json, tools/photos.py, events.json]
 permissions:
   contents: write
 concurrency: market
@@ -17,15 +17,17 @@ jobs:
       - uses: actions/checkout@v4
       # данные живут в отдельной ветке data одним коммитом, чтобы репозиторий не рос
       - run: |
-          for f in market.json chotot.json; do
+          for f in market.json chotot.json photos_auto.json; do
             git fetch -q origin data && git show FETCH_HEAD:$f > $f.new && mv $f.new $f || rm -f $f.new
           done
       - run: python3 tools/chotot.py
         continue-on-error: true
       - run: python3 tools/market.py
         continue-on-error: true
+      - run: python3 tools/photos.py
+        continue-on-error: true
       - run: |
-          mkdir /tmp/data && cp market.json chotot.json chotot_vi.json /tmp/data && cd /tmp/data
+          mkdir /tmp/data && cp market.json chotot.json chotot_vi.json photos_auto.json /tmp/data && cd /tmp/data
           git init -q -b data && git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Объявления обновлены"
           git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" data
