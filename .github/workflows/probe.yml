@@ -1,0 +1,25 @@
+name: probe
+on:
+  push:
+    branches: [main]
+    paths: [tools/probe.py]
+permissions:
+  contents: read
+  models: read
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/probe.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - run: |
+          pip install -q transformers sentencepiece sacremoses torch --extra-index-url https://download.pytorch.org/whl/cpu 2>&1 | tail -1
+          python3 - <<'P'
+          from transformers import MarianMTModel, MarianTokenizer
+          T=["Xe máy điện Yadea trắng 4000km","Máy giặt Toshiba 10kg hỏng","Honda SH 125i 2024 màu trắng đã sử dụng","Cửa xếp nhôm kính trắng xanh 3,2mx2,6m","Rất ít dùng, còn mới. Địu trẻ em Aixinlu cotton và lưới xanh mint","Bộ gậy golf nữ Royal Collection thép không gỉ","Cần thanh lý bình acquy 69A nhập thái lan, bình còn dùng tốt"]
+          n="Helsinki-NLP/opus-mt-vi-ru";k=MarianTokenizer.from_pretrained(n);m=MarianMTModel.from_pretrained(n)
+          for t,o in zip(T,m.generate(**k(T,return_tensors="pt",padding=True))):print("MT",t,"=>",k.decode(o,skip_special_tokens=True))
+          P
