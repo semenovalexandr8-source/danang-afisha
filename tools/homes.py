@@ -16,7 +16,7 @@ AREAS = [("south", "Хоа Хай", r"ho[aà] h[aả]i|fpt|хоа хай"), ("so
          ("beach", "Кхюе Ми", r"khu[eê] m[yỹ]|кхуе ми"), ("beach", "Ми Ан", r"m[yỹ] [aà]n|an th[uư][oợ]ng|my da|m[yỹ] đa|ан тхыонг|антхыонг|ми ан\b|миан\b"),
          ("sontra", "Сон Ча", r"s[oơ]n ?tr[aà]|an h[aả]i|ph[uư][oơớ]c m[yỹ]|m[aâ]n th[aá]i|th[oọ] quang|n[aạ]i hi[eê]n|m[yỹ] kh[eê]|сон ?ча|шон ?ча|сонтра|монки|monkey|ми ?кхе|ан хай"),
          ("beach", "Нгу Хань Сон", r"ng[uũ] h[aà]nh s[oơ]n|нгу ?хань"),
-         ("center", "Хай Чау", r"h[aả]i ?ch[aâ]u|dragon bridge|мост\w* дракон|хай ?чау|hoa cuong|h[oò]a c[uư][oờ]ng|thu[aậ]n ph[uư][oớ]c|у реки хан|han river"), ("center", "Тхань Кхе", r"thanh kh[eê]|тхань ?кхе"),
+         ("center", "Хай Чау", r"h[aả]i ?ch[aâ]u|хай ?чау|hoa cuong|h[oò]a c[uư][oờ]ng|thu[aậ]n ph[uư][oớ]c"), ("center", "Тхань Кхе", r"thanh kh[eê]|тхань ?кхе"),
          ("other", "Льен Чьеу", r"li[eê]n chi[eể]u|льен ?чьеу"), ("other", "Хойан", r"h[oộ]i an|хойан|хой ан")]
 DIST = {"Sơn Trà": ("sontra", "Сон Ча"), "Ngũ Hành Sơn": ("beach", "Нгу Хань Сон"), "Hải Châu": ("center", "Хай Чау"), "Thanh Khê": ("center", "Тхань Кхе"),
         "Cẩm Lệ": ("south", "Кам Ле"), "Liên Chiểu": ("other", "Льен Чьеу"), "Hòa Vang": ("other", "Хоа Ванг")}
@@ -212,7 +212,7 @@ def main():
         for x in ms:
             new[x[0]] = x
         big = max(big, max(x[0] for x in ms)); lo = min(x[0] for x in ms)
-        if lo <= top or ms[0][1] < lim or len({x[2] for x in new.values()}) > CH_MAX * 1.3 or before is not None and lo >= before:
+        if lo <= top or ms[0][1] < lim or len({x[2] for x in new.values()}) > CH_MAX * 1.1 or before is not None and lo >= before:
             break
         before = lo; time.sleep(.4)
     print("канал: страниц", pages, "постов", len(new)); last[CH] = big
@@ -246,7 +246,7 @@ def main():
                 if any(m.many([lo + step + o for o in (0, 1, 2, 3, 30, 31, 32, 60, 61, 120, 121, 240, 241)]).values()):
                     lo += step
                 step >>= 1
-            i, stop = lo + 600, max(0, lo - 5000)
+            i, stop = lo + 600, max(0, lo - (2600 if g == CHATS[0] else 900))
             while i > stop:
                 part = m.many(list(range(max(1, i - 99), i + 1))); got.update(part); i -= 100
                 ds = [v[0] for v in part.values() if v]
@@ -263,7 +263,7 @@ def main():
                 x = chat(g, i, *v)
                 if x:
                     items[k] = x; n += 1
-        print(g, "последнее", last[g], "прочитано", len(live), "жильё", n)
+        print(g, "последнее", last[g], "прочитано", len(live), "жильё", n, dt.datetime.now(TZ).time().isoformat()[:8])
     # 3. Nhà Tốt
     nt = nhatot()
     items.update(nt or {})

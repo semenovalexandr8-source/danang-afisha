@@ -17,7 +17,7 @@ jobs:
       - uses: actions/checkout@v4
       # данные живут в отдельной ветке homes одним коммитом
       - run: git fetch -q origin homes && git show FETCH_HEAD:homes.json > h.new && mv h.new homes.json || rm -f h.new
-      - run: python3 tools/homes.py
+      - run: python3 -u tools/homes.py
       - run: |
           mkdir /tmp/h && cp homes.json /tmp/h && cd /tmp/h
           git init -q -b homes && git add -A
