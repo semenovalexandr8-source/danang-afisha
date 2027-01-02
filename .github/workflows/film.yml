@@ -1,0 +1,29 @@
+name: film
+on:
+  push:
+    branches: [main]
+    paths: [tools/film.json]
+permissions:
+  contents: write
+jobs:
+  f:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir o; python3 - <<'P'
+          import json,urllib.request,urllib.parse,time
+          for i,u,c in json.load(open('tools/film.json')):
+              for k in range(3):
+                  try:
+                      q='https://wsrv.nl/?w=900&output=jpg&q=84&url='+urllib.parse.quote(u,safe='')
+                      open('o/'+i+'.jpg','wb').write(urllib.request.urlopen(urllib.request.Request(q,headers={'User-Agent':'AfishaDanangBot'}),timeout=30).read());break
+                  except Exception as e:print(i,e);time.sleep(2)
+          P
+          ls o | wc -l
+      - run: |
+          cd o && git init -q -b film && git add -A
+          git -c user.name=bot -c user.email=bot@users.noreply.github.com commit -qm film
+          git push -qf "https://x-access-token:${T}@github.com/${GITHUB_REPOSITORY}.git" film
+        env: {T: "${{ github.token }}"}
