@@ -1,0 +1,27 @@
+name: Квартиры в аренду
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "49 0,5,10 * * *"   # 7:49, 12:49 и 17:49 в Дананге
+  push:
+    branches: [main]
+    paths: [tools/homes.py, .github/workflows/homes.yml]
+permissions:
+  contents: write
+concurrency: homes
+jobs:
+  homes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      # данные живут в отдельной ветке homes одним коммитом
+      - run: git fetch -q origin homes && git show FETCH_HEAD:homes.json > h.new && mv h.new homes.json || rm -f h.new
+      - run: python3 tools/homes.py
+      - run: |
+          mkdir /tmp/h && cp homes.json /tmp/h && cd /tmp/h
+          git init -q -b homes && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Квартиры обновлены"
+          git push -qf "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" homes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
