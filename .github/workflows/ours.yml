@@ -5,7 +5,7 @@ on:
     - cron: "7,37 * * * *"   # каждые полчаса
   push:
     branches: [main]
-    paths: [tools/ours.py, .github/workflows/ours.yml]
+    paths: [tools/ours.py, go.json, .github/workflows/ours.yml]
 permissions:
   contents: write
 concurrency: ours

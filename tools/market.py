@@ -6,6 +6,7 @@ GROUP, OUT, DAYS, START, MAX = "danang_barakholka", "market.json", 14, 174000, 9
 VER = 2                                       # поменять, если изменились правила разбора: база соберётся заново
 NOW = dt.datetime.now(dt.timezone.utc)
 OLD = NOW - dt.timedelta(days=DAYS)
+KEEP = None                                   # словарь: сюда складываются сами страницы, если они нужны (см. ours.py)
 
 
 def get(i):
@@ -20,6 +21,8 @@ def get(i):
             time.sleep(2 + 4 * n)
     else:
         return False
+    if KEEP is not None:
+        KEEP[i] = s
     d = re.search(r'<time[^>]*datetime="([^"]+)"', s)
     if "tgme_widget_message_error" in s or not d:
         return None
