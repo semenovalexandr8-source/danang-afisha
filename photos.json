@@ -1144,7 +1144,7 @@
 "g-thantai": {
 "f": [
 {
-"u": "https://danangfantasticity.com/wp-content/uploads/2026/04/gia-ve-va-cac-dich-vu-tai-cong-vien-suoi-khoang-nong-nui-than-tai-2026-2-1024x672.jpg",
+"u": "https://danangfantasticity.com/wp-content/uploads/2016/11/cong-vien-suoi-khoang-nong-nui-than-tai-2025.jpg",
 "c": "danangfantasticity.com",
 "p": "https://danangfantasticity.com/en/plan-your-da-nang-journey-2026-updated-admission-prices-for-attractions-and-tourist-sites"
 }
@@ -1177,11 +1177,6 @@
 "f": [
 {
 "u": "https://danangfantasticity.com/wp-content/uploads/2026/03/Lang-Toom-Sara-1.jpg",
-"c": "danangfantasticity.com",
-"p": "https://danangfantasticity.com/en/toom-sara-village/"
-},
-{
-"u": "https://danangfantasticity.com/wp-content/uploads/2026/03/Lang-Toom-Sara-25-1024x576.jpg",
 "c": "danangfantasticity.com",
 "p": "https://danangfantasticity.com/en/toom-sara-village/"
 }
@@ -1485,15 +1480,6 @@
 }
 ]
 },
-"g-dinhque": {
-"f": [
-{
-"u": "https://danangfantasticity.com/wp-content/uploads/2026/03/Du-lich-mien-nui-Da-Nang-1024x576.jpg",
-"c": "danangfantasticity.com",
-"p": "https://danangfantasticity.com/en/da-nangs-mountain-tourism/"
-}
-]
-},
 "g-duck": {
 "f": [
 {
@@ -1501,7 +1487,8 @@
 "c": "VinhNguyen.1257, CC BY-SA 4.0, Wikimedia Commons",
 "p": "https://commons.wikimedia.org/wiki/File:Duck_herding_in_harvested_rice_field%2C_Vietnam.jpg"
 }
-]
+],
+"x": 1
 },
 "g-camkim": {
 "f": [
@@ -1552,7 +1539,8 @@
 "c": "Bùi Thụy Đào Nguyên, CC BY-SA 3.0, Wikimedia Commons",
 "p": "https://commons.wikimedia.org/wiki/File:N%C3%B4ng_th%C3%B4n_Qu%E1%BA%BF_Ph%C3%BA.jpg"
 }
-]
+],
+"x": 1
 },
 "g-tuyloan": {
 "f": [
@@ -1599,11 +1587,6 @@
 "f": [
 {
 "u": "https://danangfantasticity.com/wp-content/uploads/2023/09/an-phu-farm-hoa-phu-hoa-vang-da-nang-02.jpg",
-"c": "danangfantasticity.com",
-"p": "https://danangfantasticity.com/en/an-phu-farm-hoa-phu-hoa-vang-danang/"
-},
-{
-"u": "https://danangfantasticity.com/wp-content/uploads/2023/09/an-phu-farm-hoa-phu-hoa-vang-da-nang-01.jpg",
 "c": "danangfantasticity.com",
 "p": "https://danangfantasticity.com/en/an-phu-farm-hoa-phu-hoa-vang-danang/"
 }
