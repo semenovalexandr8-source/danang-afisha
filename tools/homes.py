@@ -1,25 +1,20 @@
-"""Жильё в аренду -> homes.json: канал @DaNangRentAFlat, объявления людей из чатов Дананга и открытые страницы Nhà Tốt.
+"""Жильё в аренду -> homes.json: канал @DaNangRentAFlat и объявления людей из чатов Дананга. Сайт Nhà Tốt автоматический сбор не разрешает, на него в приложении стоят ссылки.
 Имена, телефоны и ссылки на личные чаты не сохраняются: в приложении стоит ссылка на исходное объявление. Фото показываются с сервера источника."""
-import datetime as dt, html, json, re, sys, time, urllib.error, urllib.request, urllib.robotparser
+import datetime as dt, html, json, re, sys, time, urllib.error, urllib.request
 import market as m
 
 OUT, CH = "homes.json", "DaNangRentAFlat"
 CHATS = ["danang_barakholka", "ads_danang", "danangchat_ask", "danang_chat_znakomstva", "danang_family", "LiveDanang", "svoi_danang", "vse_svoi_danang", "Vietnam_Chat_Relax"]
-CH_DAYS, CHAT_DAYS, NT_DAYS, CH_MAX, VER = 7, 21, 4, 220, 1
-UA = "AfishaDanangBot/1.0 (+https://semenovalexandr8-source.github.io/danang-afisha/)"
+CH_DAYS, CHAT_DAYS, CH_MAX, VER = 7, 21, 220, 2
 TZ = dt.timezone(dt.timedelta(hours=7))
 NOW = dt.datetime.now(TZ)
-N = "https://www.nhatot.com/thue-"
-PAGES = [N + k + q + "-da-nang" for k in ("can-ho-chung-cu", "nha-dat", "phong-tro") for q in ("", "-quan-son-tra", "-quan-ngu-hanh-son", "-quan-hai-chau")]
 # район приложения, русское название, признаки в тексте (по порядку: сначала точные)
 AREAS = [("south", "Хоа Хай", r"ho[aà] h[aả]i|fpt|хоа хай"), ("south", "Кам Ле", r"c[aẩ]m l[eệ]|ho[aà] xu[aâ]n|khu[eê] trung|кам ле|хоа суан"),
-         ("beach", "Кхюе Ми", r"khu[eê] m[yỹ]|кхуе ми"), ("beach", "Ми Ан", r"m[yỹ] [aà]n|an th[uư][oợ]ng|my da|m[yỹ] đa|ан тхыонг|антхыонг|ми ан\b|миан\b"),
+         ("beach", "Кхюе Ми", r"khu[eê] m[yỹ]|кхуе ми"), ("beach", "Ми Ан", r"m[yỹ] [aà]n|an th[uư][oợ]ng|my da|m[yỹ] đa|ан тхыонг|антхыонг|ми ан\b|panoma|миан\b"),
          ("sontra", "Сон Ча", r"s[oơ]n ?tr[aà]|an h[aả]i|ph[uư][oơớ]c m[yỹ]|m[aâ]n th[aá]i|th[oọ] quang|n[aạ]i hi[eê]n|m[yỹ] kh[eê]|сон ?ча|шон ?ча|сонтра|монки|monkey|ми ?кхе|ан хай"),
          ("beach", "Нгу Хань Сон", r"ng[uũ] h[aà]nh s[oơ]n|нгу ?хань"),
-         ("center", "Хай Чау", r"h[aả]i ?ch[aâ]u|хай ?чау|hoa cuong|h[oò]a c[uư][oờ]ng|thu[aậ]n ph[uư][oớ]c"), ("center", "Тхань Кхе", r"thanh kh[eê]|тхань ?кхе"),
+         ("center", "Хай Чау", r"h[aả]i ?ch[aâ]u|хай ?ча[ув]|hoa cuong|h[oò]a c[uư][oờ]ng|thu[aậ]n ph[uư][oớ]c"), ("center", "Тхань Кхе", r"thanh kh[eê]|тхань ?кхе"),
          ("other", "Льен Чьеу", r"li[eê]n chi[eể]u|льен ?чьеу"), ("other", "Хойан", r"h[oộ]i an|хойан|хой ан")]
-DIST = {"Sơn Trà": ("sontra", "Сон Ча"), "Ngũ Hành Sơn": ("beach", "Нгу Хань Сон"), "Hải Châu": ("center", "Хай Чау"), "Thanh Khê": ("center", "Тхань Кхе"),
-        "Cẩm Lệ": ("south", "Кам Ле"), "Liên Chiểu": ("other", "Льен Чьеу"), "Hòa Vang": ("other", "Хоа Ванг")}
 
 
 def area(t):
@@ -34,11 +29,11 @@ def money(t):
     """цена за месяц в донгах, с какой начинается, и больше ли одной"""
     low = t.lower().replace("\xa0", " ")
     num = r"(\d+(?:[.,]\d{3})+|\d+(?:[.,]\d{1,2})?)"
-    for rx, k in ((num + r"(?:\s*[-–]\s*" + num + r")?\s*(?:million|mil\b|mln|млн|миллион\w*|лям\w*|tr\b|triệu|м\b|m\b(?!2))", 1e6),
+    for rx, k in ((num + r"(?:\s*[-–]\s*" + num + r")?\s*(?:million|mil\b|mln|млн|миллион\w*|лям\w*|tr\b|triệu|🍋|м\b|m\b(?!2))", 1e6),
                   (num + r"(?:\s*[-–]\s*" + num + r")?\s*(?:vnd|донг\w*|đ|₫|внд)", 1), (r"(?<!\d)(\d{1,2}(?:[., ]\d{3}){2}|\d{7,8})(?!\d)()", 1),
                   (r"\$\s*" + num + r"()", 26000), (num + r"(?:\s*[-–]\s*" + num + r")?\s*(?:usd|\$|доллар)", 26000)):
         for g in re.finditer(rx, low):
-            if re.search(r"(?:депозит|залог|deposit)\D{0,15}$", low[:g.start()]):
+            if re.search(r"(?:депозит|залог|deposit|скидк)\D{0,25}$", low[:g.start()]):
                 continue
             s = g.group(1)
             x = float(re.sub(r"[., ]", "", s)) if re.fullmatch(r"\d+(?:[., ]\d{3})+|\d{7,8}", s) else float(s.replace(",", "."))
@@ -67,7 +62,7 @@ def feed(s):
         t = re.search(r'<div class="tgme_widget_message_text js-message_text"[^>]*>(.*?)</div>', b, re.S)
         t = html.unescape(re.sub(r"<[^>]+>", "", re.sub(r"<br\s*/?>", "\n", t.group(1)))).strip() if t else ""
         ph = [html.unescape(x) for x in re.findall(r"tgme_widget_message_(?:photo_wrap|video_thumb)[^>]*background-image:\s*url\(['\"]?(https://[^'\")]+)", b)]
-        out.append((int(i.group(1)), dt.datetime.fromisoformat(d.group(1)), t, list(dict.fromkeys(ph))[:8]))
+        out.append((int(i.group(1)), dt.datetime.fromisoformat(d.group(1)), t, list(dict.fromkeys(ph))[:6]))
     return out
 
 
@@ -96,12 +91,12 @@ def chan(i, d, t, ph):
     typ = (f("Type") + " " + head).lower()
     what = "Вилла" if "villa" in typ else "Дом" if re.search(r"\bhouse\b", typ) and "apartment" not in typ else "Квартира"
     sz = re.search(r"(\d{2,4})", f("Square")); sz = int(sz.group(1)) if sz else None
-    addr = f("Address")
+    addr = re.split(r"\s*[-–(]*\s*(?:map\b|\(?https?:)", f("Address"))[0].strip(" ,(-")
     r, name = area(" ".join((head, f("District"), addr)))
     sea = re.search(r"(\d+(?:[.,]\d+)?)\s*(km|m)\b", f("Distance").lower())
     mn = re.search(r"(\d+)\s*(month|year|m\b)", f("Minimum").lower())
     free = f("Free").lower()
-    note = [x for x in (addr and re.sub(r"(?i)\s+(?:street|str\.?|st\.?)$", "", addr)[:60], sea and f"до моря {sea.group(1)} {'км' if sea.group(2)=='km' else 'м'}",
+    note = [x for x in (addr and re.sub(r"(?i)\s+(?:street|str\.?|st\.?)$", "", addr)[:60], sea and f"до моря {sea.group(1).replace('.', ',')} {'км' if sea.group(2)=='km' else 'м'}",
                         mn and "аренда от " + (("года" if mn.group(1) == "1" else mn.group(1) + " лет") if mn.group(2) == "year" else f"{mn.group(1)} месяц" + ("а" if mn.group(1) == "1" else "ев")),
                         "свободна сейчас" if re.match(r"now|available|immed", free) else "") if x] + extra(t)
     return mk(f"r{i}", f"https://t.me/{CH}/{i}", "Канал DaNangRentAFlat", what, b, sz, r, name, ", ".join(note), v, more, ph, d)
@@ -129,7 +124,11 @@ def chat(g, i, d, t, ph):
     r, name = area(t)
     if re.search(TOWN, low) and not re.search(DN, low) and not name or g == "Vietnam_Chat_Relax" and not (re.search(DN, low) or name):
         return None
-    v, more = money(t)
+    v, more = None, False
+    for q in [x.group(1) for x in re.finditer(r"(?i)(?:стоимость|цена|price|rent:)([^\n]{1,60})", t)] + re.findall(r"(?i)([^\n]{0,30}(?:/|в |за )\s*мес)", t) + [t]:
+        v, more = money(q)
+        if v:
+            break
     if not v and not ph:
         return None
     b = 0 if re.search(r"студи[юяи]|\bstudio\b", low) else None
@@ -137,61 +136,10 @@ def chat(g, i, d, t, ph):
     b = int(q.group(1)) if q else 2 if re.search(r"двушк|двухкомн|две спальн|двумя спальн", low) else 1 if b is None and re.search(r"однушк|однокомн|одной спальн|отдельн\w+ спальн", low) else b
     sz = re.search(r"(\d{2,3})\s*(?:м2|м²|m2|m²|кв|квадрат)", low); sz = int(sz.group(1)) if sz else None
     kv = re.search(r"квартир|апарт|студи|\bbr\b|\dbr|studio", low)
-    what = "Вилла" if re.search(r"вилл", low) and not kv else "Комната" if re.search(r"(?:сда\w+|ищ\w+ сосед\w*)[^.\n]{0,30}(?:комнат[ауы]\b|в )", low) and not re.search(r"(?:сда\w+)[^.\n]{0,25}(?:квартир|апарт|студи)", low) and re.search(r"комнат[ауы]\b", low) else "Дом" if re.search(r"\bдом\b|таунхаус", low) and not kv else "Квартира"
+    what = "Вилла" if re.search(r"вилл", low) and not kv else "Комната" if re.search(r"(?:сда\w+|ищ\w+ сосед\w*)[^.\n]{0,30}комнат[ауы]\b", low) and not re.search(r"(?:сда\w+)[^.\n]{0,25}(?:квартир|апарт|студи)", low) else "Дом" if re.search(r"\bдом\b|таунхаус", low) and not kv else "Квартира"
     txt = " ".join(x.rstrip(".") + "." for x in m.clean(t))
     txt = txt if len(txt) <= 260 else txt[:260].rsplit(" ", 1)[0].rstrip(" ,.;:-") + "…"
-    return mk(f"g{g}-{i}", f"https://t.me/{g}/{i}", {"danang_barakholka": "Дананг барахолка", "ads_danang": "Объявления Дананга", "danang_family": "Дананг Чат"}.get(g, "Чат @" + g), what, b, sz, r, name, txt, v, more, ph[:8], d)
-
-
-def nhatot():
-    rp = urllib.robotparser.RobotFileParser()
-    s = load("https://www.nhatot.com/robots.txt", UA)
-    if not s:
-        return None
-    rp.parse(s.splitlines()); got, ok = {}, 0
-    for u in PAGES:
-        if not rp.can_fetch("AfishaDanangBot", u):
-            print("::warning::закрыто правилами сайта", u); continue
-        s = load(u, UA); time.sleep(2)
-        try:
-            ads = json.loads(re.search(r'id="__NEXT_DATA__"[^>]*>(.*?)</script>', s or "", re.S).group(1))["props"]["initialState"]["adlisting"]["data"]["ads"]
-        except (AttributeError, KeyError, ValueError, TypeError) as e:
-            print("::warning::не разобрал", u, e); continue
-        ok += 1
-        for a in ads:
-            sub, v, lid, cat = (a.get("subject") or ""), a.get("price") or 0, a.get("list_id"), a.get("category")
-            if not lid or a.get("type") != "u" or a.get("region_v2") != 3017 or cat not in (1010, 1020, 1050) or not 1.2e6 <= v <= 3e8:
-                continue
-            if re.search(r"(?i)mặt bằng|kinh doanh|văn phòng|\bkho\b|sang nhượng|sang quán|nguyên khách sạn|cần thuê|cần tìm|ở ghép|ký túc", sub):
-                continue
-            ago = a.get("date") or ""
-            g = re.search(r"(\d+) (ngày|tuần|tháng)", ago)
-            d = NOW - dt.timedelta(days=int(g.group(1)) * {"ngày": 1, "tuần": 7, "tháng": 30}[g.group(2)] if g else 1 if "hôm qua" in ago else 0)
-            if a.get("list_time"):
-                d = dt.datetime.fromtimestamp(a["list_time"] / 1000, TZ)
-            if d < NOW - dt.timedelta(days=30):
-                continue
-            r, name = DIST.get(re.sub(r"^(Quận|Huyện|Thành phố)\s*", "", a.get("area_name") or ""), ("", ""))
-            ward = a.get("ward_name") or ""
-            if name == "Нгу Хань Сон":
-                r, name = ("south", "Хоа Хай") if re.search(r"(?i)h[oò][aà] h[aả]i", ward) else ("south", "Хоа Куи") if re.search(r"(?i)qu[yý]", ward) else ("beach", "Ми Ан") if re.search(r"(?i)m[yỹ] an", ward) else ("beach", "Кхюе Ми") if re.search(r"(?i)khu[eê]", ward) else (r, name)
-            b = a.get("rooms") or None
-            b = 0 if cat == 1010 and (b or 1) == 1 and re.search(r"(?i)studio", sub) else b
-            what = {1010: "Квартира", 1020: "Вилла" if re.search(r"(?i)biệt thự|villa", sub) else "Дом", 1050: "Комната"}[cat]
-            par = {x.get("id"): x.get("value") or "" for x in a.get("params") or []}
-            fur = par.get("furnishing_sell") or par.get("furnishing_rent") or ""
-            street = re.sub(r"(?i)^đường\s+", "", re.sub(r"(?<!\d)0\d{8,10}(?!\d)", "", a.get("street_name") or "")).strip(" ,.-")[:50]
-            low = sub.lower() + " " + (a.get("body") or "").lower()
-            dep = a.get("deposit") or 0
-            note = [x for x in (a.get("pty_project_name") or "", street if street.lower() != (a.get("pty_project_name") or "").lower() else "",
-                                "дорогая мебель" if "cao cấp" in fur else "с мебелью" if "đầy đủ" in fur else "без мебели" if "trống" in fur else "",
-                                "бассейн" if "hồ bơi" in low else "", "балкон" if "ban công" in low else "", "лифт" if "thang máy" in low else "",
-                                "залог " + pr(dep).replace(" в месяц", "") if 1e6 <= dep <= 3e8 else "") if x]
-            sz = a.get("size"); sz = int(sz) if sz and 8 <= sz <= 1000 else None
-            ph = [i for i in dict.fromkeys(max([z.get("image") or "" for z in a.get("image_thumbnails") or []], [z if isinstance(z, str) else "" for z in a.get("images") or []], key=len)) if i.startswith("https://cdn.chotot.com/")][:8] or [i for i in [a.get("image")] if i]
-            got[f"n{lid}"] = {**mk(f"n{lid}", f"https://www.nhatot.com/{lid}.htm", "Nhà Tốt", what, b, sz, r, name, ", ".join(note), v, False, ph, d), "seen": NOW.date().isoformat()}
-        print(u.split("/thue-")[1], len(ads), "всего", len(got))
-    return got if ok else None
+    return mk(f"g{g}-{i}", f"https://t.me/{g}/{i}", {"danang_barakholka": "Дананг барахолка", "ads_danang": "Объявления Дананга", "danang_family": "Дананг Чат"}.get(g, "Чат @" + g), what, b, sz, r, name, txt, v, more, ph[:6], d)
 
 
 def main():
@@ -225,7 +173,7 @@ def main():
             new[i] = (i, *v)
     miss = []
     for i, d, t, ph in new.values():
-        x = chan(i, d, t, ph[:8]) if d >= lim and t else None
+        x = chan(i, d, t, ph[:6]) if d >= lim and t else None
         if x:
             items[x["id"]] = x
         elif t and d >= lim:
@@ -264,13 +212,6 @@ def main():
                 if x:
                     items[k] = x; n += 1
         print(g, "последнее", last[g], "прочитано", len(live), "жильё", n, dt.datetime.now(TZ).time().isoformat()[:8])
-    # 3. Nhà Tốt
-    nt = nhatot()
-    items.update(nt or {})
-    edge = (NOW - dt.timedelta(days=NT_DAYS)).date().isoformat()
-    for k, x in was.items():
-        if k[0] == "n" and x.get("seen", "") >= edge:
-            items.setdefault(k, x)
     # повторы: одно и то же объявление выкладывают много раз, оставляем свежее
     out, seen, cnt = [], set(), 0
     for x in sorted(items.values(), key=lambda x: -x["ts"]):
@@ -282,8 +223,8 @@ def main():
         sys.exit("::error::Слишком мало квартир, файл не меняю.")
     json.dump({"updated": NOW.isoformat()[:16], "ver": VER, "last": last, "items": out}, open(OUT, "w"), ensure_ascii=False, indent=0)
     c = lambda q: sum(x["id"][0] == q for x in out)
-    print("всего", len(out), "канал", c("r"), "чаты", c("g"), "Nhà Tốt", c("n"), "с фото", sum(bool(x["f"]) for x in out), "без района", sum(not x["a"] for x in out), "без комнат", sum(x["b"] is None and x["w"] != "Комната" for x in out))
-    for x in [x for x in out if x["id"][0] == "g"] + [x for x in out if x["id"][0] == "r"][::9] + [x for x in out if x["id"][0] == "n"][::8]:
+    print("всего", len(out), "канал", c("r"), "чаты", c("g"), "с фото", sum(bool(x["f"]) for x in out), "без района", sum(not x["a"] for x in out), "без комнат", sum(x["b"] is None and x["w"] != "Комната" for x in out))
+    for x in [x for x in out if x["id"][0] == "g"] + [x for x in out if x["id"][0] == "r"][::9]:
         print(x["u"], "|", x["d"], "|", x["a"], "|", x["t"], "|", x["p"], "|", x["n"][:200])
 
 
